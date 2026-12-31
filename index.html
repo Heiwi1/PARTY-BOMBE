@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f0c29" />
+  <link rel="icon" type="image/jpeg" href="icon.jpg" />
+  <link rel="apple-touch-icon" href="icon.jpg" />
+  <title>Party-Bombe</title>
+  <style>
+    :root {
+      --bg1: #0b0920;
+      --bg2: #1c1545;
+      --bg3: #2d1b4e;
+      --gold: #facc15;
+      --gold-dark: #b45309;
+      --amber: #fb923c;
+      --pink: #ec4899;
+      --cyan: #38bdf8;
+      --mint: #34d399;
+      --red: #ef4444;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --ink: #0f172a;
+      --ink-soft: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: "Nunito", "Arial Rounded MT Bold", system-ui, -apple-system, sans-serif;
+      color: #f8fafc;
+      background: radial-gradient(circle at 20% 15%, #3b1d6e 0%, #16113a 48%, #09071a 100%);
+      touch-action: manipulation;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #fw-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* ================= INTRO ================= */
+    #screen-intro {
+      padding: 14px;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .top-float-bar {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      right: max(10px, env(safe-area-inset-right));
+      left: max(10px, env(safe-area-inset-left));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .top-float-bar > * {
+      pointer-events: auto;
+    }
+
+    .bar-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-mini {
+      border: 2px solid rgba(255,255,255,0.45);
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    }
+
+    .pill-mini:active {
+      transform: scale(0.95);
+    }
+
+    .intro-card {
+      width: min(94vw, 520px);
+      background: rgba(20, 15, 48, 0.88);
+      border: 3px solid rgba(250, 204, 21, 0.65);
+      border-radius: 28px;
+      padding: clamp(18px, 3vh, 28px) clamp(16px, 4vw, 28px);
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(250, 204, 21, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .intro-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .intro-pill {
+      background: rgba(250, 204, 21, 0.15);
+      border: 1.5px solid rgba(250, 204, 21, 0.7);
+      color: #fef08a;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .intro-pill.cyan {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.75);
+      color: #bae6fd;
+    }
+
+    .intro-bomb {
+      font-size: clamp(3.6rem, 11vmin, 5.2rem);
+      line-height: 1;
+      animation: bombBob 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.5));
+    }
+
+    @keyframes bombBob {
+      0%, 100% { transform: scale(1) rotate(-4deg); }
+      50% { transform: scale(1.1) rotate(5deg); }
+    }
+
+    .intro-title {
+      margin: 0;
+      font-size: clamp(2.1rem, 7vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #fff7d6 0%, #facc15 55%, #fb923c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 10px rgba(250, 204, 21, 0.35));
+    }
+
+    .intro-sub {
+      margin: 0;
+      font-size: clamp(0.95rem, 2.5vmin, 1.08rem);
+      color: #e2e8f0;
+      line-height: 1.38;
+      font-weight: 700;
+    }
+
+    .toggle-group {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      border-radius: 16px;
+      border: 2.5px solid rgba(255,255,255,0.28);
+      background: rgba(15, 23, 42, 0.65);
+      color: #e2e8f0;
+      padding: 11px 10px;
+      font-size: clamp(0.88rem, 2.2vmin, 1rem);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .toggle-btn.active.mode-kids {
+      background: linear-gradient(135deg, #34d399 0%, #fde047 100%);
+      border-color: #fef08a;
+      color: #052e16;
+      box-shadow: 0 5px 16px rgba(52, 211, 153, 0.35);
+    }
+
+    .toggle-btn.active.mode-adult {
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+      border-color: #f9a8d4;
+      color: #ffffff;
+      box-shadow: 0 5px 16px rgba(236, 72, 153, 0.4);
+    }
+
+    .toggle-btn.active.dev-btn {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      border-color: #bae6fd;
+      color: #ffffff;
+      box-shadow: 0 5px 16px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-primary-big {
+      width: 100%;
+      border: 3px solid #fef08a;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b 0%, #f97316 50%, #ec4899 100%);
+      color: #ffffff;
+      font-size: clamp(1.2rem, 3.4vmin, 1.5rem);
+      font-weight: 900;
+      padding: 14px 20px;
+      box-shadow: 0 8px 26px rgba(236, 72, 153, 0.42);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-primary-big:active {
+      transform: scale(0.96);
+    }
+
+    /* ================= SETUP ================= */
+    #screen-setup {
+      padding: 12px;
+      overflow-y: auto;
+      justify-content: flex-start;
+    }
+
+    .setup-panel {
+      width: min(96vw, 760px);
+      margin: 68px auto 24px;
+      background: rgba(20, 15, 48, 0.92);
+      border: 3px solid rgba(250, 204, 21, 0.55);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.5);
+    }
+
+    .setup-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .setup-head h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: #fde047;
+    }
+
+    .setup-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .setup-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #cbd5e1;
+    }
+
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip-btn {
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.22);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      padding: 7px 11px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip-btn.active {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      border-color: #bae6fd;
+      color: #ffffff;
+    }
+
+    .chip-btn.cat-off {
+      opacity: 0.42;
+      filter: grayscale(0.5);
+    }
+
+    .chip-btn.cat-on {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #a7f3d0;
+      color: #ffffff;
+    }
+
+    .chip-btn.small {
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .player-edit {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 2px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 6px 8px;
+    }
+
+    .av-pick-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid #fde047;
+      background: #1e1b4b;
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .name-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 40px;
+      border-radius: 10px;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0 10px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .name-input:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+
+    .age-input {
+      width: 62px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2px solid rgba(250, 204, 21, 0.45);
+      background: #0f172a;
+      color: #fef08a;
+      padding: 0 6px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .age-input:focus {
+      outline: none;
+      border-color: #facc15;
+    }
+
+    .age-badge {
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      color: #bae6fd;
+      margin-left: 2px;
+    }
+
+    .role-btn {
+      height: 40px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 2px solid rgba(255,255,255,0.28);
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .role-btn.is-kid {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38bdf8;
+      color: #bae6fd;
+    }
+
+    .role-btn.is-adult {
+      background: rgba(250, 204, 21, 0.22);
+      border-color: #facc15;
+      color: #fef08a;
+    }
+
+    /* ================= GAME SCREEN ================= */
+    #screen-game {
+      padding: 8px;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .game-zone {
+      width: 100%;
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(8px, 1.4vh, 14px);
+      padding: clamp(10px, 1.5vh, 14px) clamp(12px, 2vw, 18px);
+      border-radius: 22px;
+      background: rgba(15, 12, 41, 0.62);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .game-zone.top-180 {
+      transform: rotate(180deg);
+    }
+
+    body.device-phone .game-zone.top-180 {
+      display: none !important;
+    }
+
+    body.device-phone #center-hub {
+      flex: 0 0 auto;
+    }
+
+    .roster-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(8px, 1.2vw, 12px);
+      flex: 0 0 auto;
+    }
+
+    .p-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: clamp(6px, 0.9vh, 9px) clamp(14px, 2vw, 18px);
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 2.5px solid rgba(255,255,255,0.22);
+      color: #f1f5f9;
+      font-size: clamp(1.08rem, 2.7vmin, 1.45rem);
+      font-weight: 900;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .p-chip .p-av {
+      font-size: clamp(1.4rem, 3.2vmin, 1.85rem);
+      line-height: 1;
+    }
+
+    .p-chip .p-hearts {
+      font-size: clamp(0.95rem, 2.2vmin, 1.2rem);
+      letter-spacing: -1px;
+    }
+
+    .p-chip.active {
+      background: linear-gradient(135deg, #facc15 0%, #fb923c 100%);
+      border-color: #ffffff;
+      color: #0f172a;
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.7);
+    }
+
+    .p-chip.out {
+      opacity: 0.35;
+      text-decoration: line-through;
+    }
+
+    .task-card {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      background: var(--card-bg);
+      color: var(--ink);
+      border-radius: 22px;
+      border: 5px solid #facc15;
+      padding: clamp(14px, 2.4vh, 26px) clamp(18px, 3vw, 34px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.8vh, 18px);
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.38);
+      overflow-y: auto;
+    }
+
+    .task-player-name {
+      margin: 0;
+      font-size: clamp(2.2rem, 6.2vmin, 3.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #d97706 0%, #ea580c 55%, #db2777 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(234, 88, 12, 0.18));
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(8px, 1.4vw, 14px);
+    }
+
+    .task-cat-pill {
+      background: #1e1b4b;
+      color: #fde047;
+      border-radius: 999px;
+      padding: clamp(5px, 0.8vh, 8px) clamp(14px, 2.2vw, 20px);
+      font-size: clamp(0.95rem, 2.3vmin, 1.25rem);
+      font-weight: 900;
+    }
+
+    .task-turn-pill {
+      background: #fef3c7;
+      border: 2.5px solid #f59e0b;
+      color: #78350f;
+      border-radius: 999px;
+      padding: clamp(4px, 0.7vh, 7px) clamp(13px, 2vw, 18px);
+      font-size: clamp(0.95rem, 2.3vmin, 1.25rem);
+      font-weight: 900;
+    }
+
+    .task-text {
+      margin: 0;
+      font-size: clamp(1.6rem, 4.4vmin, 2.7rem);
+      font-weight: 900;
+      line-height: 1.22;
+      color: #0f172a;
+      max-width: 960px;
+    }
+
+    .quiz-answer-box {
+      background: #dcfce7;
+      border: 3px solid #16a34a;
+      color: #14532d;
+      border-radius: 14px;
+      padding: 8px 18px;
+      font-size: clamp(1.15rem, 2.8vmin, 1.5rem);
+      font-weight: 900;
+    }
+
+    .btn-mime-flip {
+      border: 4px solid #f0abfc;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9333ea 0%, #db2777 100%);
+      color: #ffffff;
+      font-size: clamp(1.2rem, 3vmin, 1.65rem);
+      font-weight: 900;
+      padding: clamp(12px, 1.8vh, 16px) clamp(24px, 3.6vw, 34px);
+      margin-top: 6px;
+      box-shadow: 0 6px 18px rgba(147, 51, 234, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-mime-flip:active {
+      transform: scale(0.96);
+    }
+
+    .btn-mime-pause {
+      border: 4px solid #fde047;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #0f172a;
+      font-size: clamp(1.2rem, 3vmin, 1.65rem);
+      font-weight: 900;
+      padding: clamp(12px, 1.8vh, 16px) clamp(24px, 3.6vw, 34px);
+      margin-top: 6px;
+      box-shadow: 0 5px 14px rgba(245, 158, 11, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-mime-pause.is-paused {
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+      border-color: #bbf7d0;
+      color: #052e16;
+      box-shadow: 0 5px 16px rgba(16, 185, 129, 0.45);
+    }
+
+    .bomb-core.paused {
+      animation: none !important;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.75) !important;
+      opacity: 0.88;
+    }
+
+    .btn-quiz-reveal {
+      border: 3px solid #0284c7;
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 999px;
+      padding: clamp(9px, 1.4vh, 12px) clamp(20px, 3vw, 28px);
+      font-size: clamp(1.1rem, 2.7vmin, 1.4rem);
+      font-weight: 900;
+    }
+
+    .zone-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr 1fr;
+      gap: clamp(14px, 2.8vw, 28px);
+      padding: 4px clamp(6px, 1.4vw, 14px) 6px;
+      flex: 0 0 auto;
+    }
+
+    .btn-swap {
+      border: 3.5px solid #bae6fd;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      color: #ffffff;
+      font-size: clamp(1.08rem, 2.7vmin, 1.45rem);
+      font-weight: 900;
+      padding: clamp(14px, 2.4vh, 22px) clamp(12px, 1.8vw, 18px);
+      box-shadow: 0 6px 0 #3730a3, 0 10px 20px rgba(99, 102, 241, 0.35);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      gap: 4px;
+    }
+
+    .btn-swap:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #3730a3;
+    }
+
+    .btn-swap .swap-icon {
+      font-size: clamp(1.4rem, 3.4vmin, 1.95rem);
+      line-height: 1;
+    }
+
+    .btn-pass {
+      border: 3.5px solid #fef08a;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+      color: #052e16;
+      font-size: clamp(1.3rem, 3.4vmin, 1.9rem);
+      font-weight: 900;
+      padding: clamp(14px, 2.4vh, 22px) clamp(16px, 2.4vw, 24px);
+      box-shadow: 0 6px 0 #15803d, 0 10px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-pass:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #15803d;
+    }
+
+    .btn-risk {
+      border: 3.5px solid #fdba74;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+      color: #ffffff;
+      font-size: clamp(1.12rem, 2.8vmin, 1.5rem);
+      font-weight: 900;
+      padding: clamp(14px, 2.4vh, 22px) clamp(12px, 1.8vw, 18px);
+      box-shadow: 0 6px 0 #991b1b;
+    }
+
+    .btn-risk:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #991b1b;
+    }
+
+    /* ================= CENTER HUB ================= */
+    #center-hub {
+      width: 100%;
+      flex: 0 0 auto;
+      min-height: clamp(88px, 14vh, 126px);
+      background: linear-gradient(90deg, rgba(30,27,75,0.94), rgba(59,7,100,0.94), rgba(30,27,75,0.94));
+      border: 3px solid rgba(250, 204, 21, 0.72);
+      border-radius: 22px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.25);
+      position: relative;
+      z-index: 15;
+    }
+
+    .hub-side {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hub-btn {
+      border: 2px solid rgba(255,255,255,0.35);
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: clamp(0.88rem, 2.2vmin, 1.05rem);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 48px;
+    }
+
+    .hub-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hub-bomb-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .bomb-core {
+      position: relative;
+      width: clamp(68px, 11vmin, 98px);
+      height: clamp(68px, 11vmin, 98px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #64748b 0%, #1e293b 48%, #020617 100%);
+      border: 4px solid #facc15;
+      box-shadow: 0 0 26px rgba(249, 115, 22, 0.65), inset -8px -10px 18px rgba(0,0,0,0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(2.1rem, 6vmin, 3.2rem);
+      animation: bombPulse 0.85s ease-in-out infinite;
+    }
+
+    .bomb-core.fast {
+      animation: bombPulse 0.28s ease-in-out infinite;
+      border-color: #ef4444;
+      box-shadow: 0 0 36px rgba(239, 68, 68, 0.95);
+    }
+
+    @keyframes bombPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.13); }
+    }
+
+    .hub-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      font-size: clamp(0.76rem, 1.8vmin, 0.9rem);
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    /* ================= SCREEN SHAKE & EXPLOSION ================= */
+    .shake {
+      animation: hardShake 0.65s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes hardShake {
+      10%, 90% { transform: translate3d(-8px, 4px, 0); }
+      20%, 80% { transform: translate3d(10px, -6px, 0); }
+      30%, 50%, 70% { transform: translate3d(-12px, -8px, 0); }
+      40%, 60% { transform: translate3d(12px, 8px, 0); }
+    }
+
+    #boom-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(251,146,60,0.86) 38%, rgba(239,68,68,0.85) 70%, rgba(15,12,41,0.75) 100%);
+    }
+
+    #boom-overlay.show {
+      display: flex;
+      animation: boomFlash 1.5s ease-out forwards;
+    }
+
+    @keyframes boomFlash {
+      0% { opacity: 0; transform: scale(0.7); }
+      12% { opacity: 1; transform: scale(1.04); }
+      80% { opacity: 0.96; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.08); }
+    }
+
+    .shockwave {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 40px;
+      height: 40px;
+      margin-left: -20px;
+      margin-top: -20px;
+      border-radius: 50%;
+      border: 14px solid #fef08a;
+      box-shadow: 0 0 60px #fb923c, inset 0 0 40px #ffffff;
+      animation: shockExpand 0.95s ease-out forwards;
+    }
+
+    @keyframes shockExpand {
+      0% { transform: scale(0.5); opacity: 1; }
+      100% { transform: scale(32); opacity: 0; }
+    }
+
+    .boom-big-emoji {
+      font-size: clamp(7rem, 28vmin, 15rem);
+      line-height: 1;
+      filter: drop-shadow(0 0 45px #fef08a);
+      animation: boomPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes boomPop {
+      0% { transform: scale(0.2); }
+      60% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    .boom-label {
+      margin-top: 8px;
+      background: #0f172a;
+      border: 4px solid #fde047;
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-size: clamp(1.3rem, 4vmin, 2.2rem);
+      font-weight: 900;
+      color: #fef08a;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    }
+
+    /* ================= WIN SCREEN ================= */
+    #screen-win {
+      background: radial-gradient(circle at center, rgba(88, 28, 135, 0.78) 0%, rgba(11, 9, 32, 0.92) 75%);
+      backdrop-filter: blur(4px);
+    }
+
+    .orbit-arena {
+      position: relative;
+      width: min(88vw, 440px);
+      height: min(62vh, 400px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      width: min(76vw, 310px);
+      height: min(50vw, 210px);
+      border-radius: 50%;
+      border: 3px dashed rgba(250, 204, 21, 0.55);
+      box-shadow: 0 0 36px rgba(250, 204, 21, 0.25);
+    }
+
+    .orbit-mover {
+      position: absolute;
+      animation: orbitCircle 4.6s linear infinite;
+    }
+
+    @keyframes orbitCircle {
+      0%   { transform: rotate(0deg) translateX(min(30vw, 135px)) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(min(30vw, 135px)) rotate(-360deg); }
+    }
+
+    .winner-badge {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 55%, #ec4899 100%);
+      border: 4px solid #ffffff;
+      border-radius: 999px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 0 38px rgba(250, 204, 21, 0.85), 0 12px 28px rgba(0,0,0,0.45);
+      white-space: nowrap;
+    }
+
+    .winner-trophy {
+      font-size: clamp(2.1rem, 6vmin, 3.1rem);
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
+    }
+
+    .winner-text {
+      font-size: clamp(1.35rem, 4vmin, 2rem);
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .win-center-trophy {
+      font-size: clamp(3.6rem, 11vmin, 5.2rem);
+      filter: drop-shadow(0 0 24px rgba(250, 204, 21, 0.8));
+      animation: bombBob 1.8s ease-in-out infinite;
+    }
+
+    .win-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 20, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 80;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(95vw, 620px);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #140f30;
+      border: 3px solid #facc15;
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 8px;
+    }
+
+    .av-option {
+      aspect-ratio: 1;
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: #1e293b;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .av-option.selected {
+      border-color: #34d399;
+      background: #064e3b;
+      transform: scale(1.06);
+    }
+
+    .fx-particle {
+      position: fixed;
+      font-size: clamp(1.3rem, 3.6vmin, 2.3rem);
+      pointer-events: none;
+      z-index: 95;
+      animation: fxFly var(--dur, 1.1s) ease-out forwards;
+    }
+
+    @keyframes fxFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.35) rotate(var(--rot)); }
+    }
+  </style>
+</head>
+<body class="device-tablet">
+
+  <canvas id="fw-canvas"></canvas>
+
+  <!-- Floating Top Controls (Intro & Setup) -->
+  <div id="global-top-bar" class="top-float-bar">
+    <div class="bar-group">
+      <button type="button" id="btn-back-intro" class="pill-mini" style="display:none;" data-action="goto-intro">← Start</button>
+    </div>
+    <div class="bar-group">
+      <button type="button" class="pill-mini btn-sound-toggle" data-action="toggle-sound">🔊 Ton</button>
+      <button type="button" class="pill-mini" data-action="toggle-fs">⛶ Vollbild</button>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN 1: INTRO ================= -->
+  <section id="screen-intro" class="screen active">
+    <div class="intro-card">
+      <div class="intro-badge-row">
+        <span class="intro-pill">💣 2–6 Spieler</span>
+        <span class="intro-pill cyan" id="intro-count-pill">📚 1.000+ Aufgaben</span>
+      </div>
+
+      <div class="intro-bomb">💣</div>
+      <h1 class="intro-title">Party-Bombe</h1>
+      <p class="intro-sub">Aufgabe lösen, bluffen &amp; blitzschnell weitergeben — bevor es BUMM macht!</p>
+
+      <div class="toggle-group">
+        <button type="button" class="toggle-btn mode-kids active" data-action="set-mode" data-mode="kids">👨‍👩‍👧‍👦 Kinder &amp; Familie</button>
+        <button type="button" class="toggle-btn mode-adult" data-action="set-mode" data-mode="adult">🥂 Erwachsene (18+)</button>
+      </div>
+
+      <div class="toggle-group">
+        <button type="button" class="toggle-btn dev-btn active" data-action="set-device" data-device="tablet">📟 Tablet (180°/0°)</button>
+        <button type="button" class="toggle-btn dev-btn" data-action="set-device" data-device="phone">📱 Handy (0°)</button>
+      </div>
+
+      <button type="button" class="btn-primary-big" data-action="goto-setup">✨ Spielen</button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: SETUP ================= -->
+  <section id="screen-setup" class="screen">
+    <div class="setup-panel">
+      <div class="setup-head">
+        <h2>⚙️ Runde einrichten</h2>
+        <span class="intro-pill cyan" id="setup-active-count">Aktiv: 0 Fragen</span>
+      </div>
+
+      <div class="setup-box">
+        <div class="setup-label"><span>Modus &amp; Gerät</span></div>
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn mode-kids active" data-action="set-mode" data-mode="kids">👨‍👩‍👧‍👦 Kinder &amp; Familie</button>
+          <button type="button" class="toggle-btn mode-adult" data-action="set-mode" data-mode="adult">🥂 Erwachsene (18+)</button>
+        </div>
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn dev-btn active" data-action="set-device" data-device="tablet">📟 Tablet (180°/0°)</button>
+          <button type="button" class="toggle-btn dev-btn" data-action="set-device" data-device="phone">📱 Handy (0°)</button>
+        </div>
+      </div>
+
+      <div class="setup-box">
+        <div class="setup-label"><span>Spieleranzahl &amp; Leben</span></div>
+        <div class="row-wrap" id="count-row">
+          <button type="button" class="chip-btn" data-action="set-pcount" data-count="2">2 Spieler</button>
+          <button type="button" class="chip-btn" data-action="set-pcount" data-count="3">3 Spieler</button>
+          <button type="button" class="chip-btn active" data-action="set-pcount" data-count="4">4 Spieler</button>
+          <button type="button" class="chip-btn" data-action="set-pcount" data-count="5">5 Spieler</button>
+          <button type="button" class="chip-btn" data-action="set-pcount" data-count="6">6 Spieler</button>
+        </div>
+        <div class="row-wrap" id="lives-row">
+          <button type="button" class="chip-btn" data-action="set-lives" data-lives="2">❤️❤️ 2 Leben</button>
+          <button type="button" class="chip-btn active" data-action="set-lives" data-lives="3">❤️❤️❤️ 3 Leben</button>
+          <button type="button" class="chip-btn" data-action="set-lives" data-lives="4">❤️❤️❤️❤️ 4 Leben</button>
+        </div>
+      </div>
+
+      <div class="setup-box">
+        <div class="setup-label">
+          <span>Kategorien an-/abwählen</span>
+          <div class="row-wrap">
+            <button type="button" class="chip-btn small" data-action="cats-all">Alle</button>
+            <button type="button" class="chip-btn small" data-action="cats-funny">Nur lustig</button>
+          </div>
+        </div>
+        <div class="row-wrap" id="setup-cat-grid"></div>
+      </div>
+
+      <div class="setup-box">
+        <div class="setup-label"><span>Spieler: Erwachsene (ohne Alter) · Kinder (mit Alter)</span></div>
+        <div class="players-grid" id="setup-players-grid"></div>
+      </div>
+
+      <button type="button" class="btn-primary-big" data-action="start-game">💣 Party-Bombe starten!</button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 3: GAME ================= -->
+  <main id="screen-game" class="screen">
+    <!-- Top Zone (180° rotated for Tablet) -->
+    <div class="game-zone top-180" id="zone-top">
+      <div class="roster-bar" id="roster-top"></div>
+      <div class="task-card" id="card-top">
+        <div class="task-player-name" id="player-name-top">Spieler</div>
+        <div class="task-meta">
+          <span class="task-cat-pill" id="cat-top">Kategorie</span>
+          <span class="task-turn-pill" id="turn-top">Dran: Spieler</span>
+        </div>
+        <p class="task-text" id="text-top">Bereit?</p>
+        <div id="quiz-top"></div>
+      </div>
+      <div class="zone-actions">
+        <button type="button" class="btn-risk" data-action="extra-tick">🎲 Extra-Tick</button>
+        <button type="button" class="btn-pass" data-action="pass-bomb">💣 WEITER!</button>
+        <button type="button" class="btn-swap" data-action="swap-card" title="Neue Ersatzkarte ziehen">
+          <span class="swap-icon">🃏</span>
+          <span>Ersatz</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Center Hub -->
+    <div id="center-hub">
+      <div class="hub-side">
+        <button type="button" class="hub-btn" data-action="open-menu">☰ Menü</button>
+      </div>
+
+      <div class="hub-bomb-wrap">
+        <div class="bomb-core" id="bomb-core">💣</div>
+        <div class="hub-info">
+          <span id="hub-mode-label">👨‍👩‍👧‍👦 Familie</span>
+          <span id="hub-count-label">1.000+ Aufgaben</span>
+        </div>
+      </div>
+
+      <div class="hub-side">
+        <button type="button" class="hub-btn btn-sound-toggle" data-action="toggle-sound">🔊</button>
+        <button type="button" class="hub-btn" data-action="toggle-fs">⛶</button>
+      </div>
+    </div>
+
+    <!-- Bottom Zone (0°) -->
+    <div class="game-zone bottom-0" id="zone-bottom">
+      <div class="roster-bar" id="roster-bottom"></div>
+      <div class="task-card" id="card-bottom">
+        <div class="task-player-name" id="player-name-bottom">Spieler</div>
+        <div class="task-meta">
+          <span class="task-cat-pill" id="cat-bottom">Kategorie</span>
+          <span class="task-turn-pill" id="turn-bottom">Dran: Spieler</span>
+        </div>
+        <p class="task-text" id="text-bottom">Bereit?</p>
+        <div id="quiz-bottom"></div>
+      </div>
+      <div class="zone-actions">
+        <button type="button" class="btn-risk" data-action="extra-tick">🎲 Extra-Tick</button>
+        <button type="button" class="btn-pass" data-action="pass-bomb">💣 WEITER!</button>
+        <button type="button" class="btn-swap" data-action="swap-card" title="Neue Ersatzkarte ziehen">
+          <span class="swap-icon">🃏</span>
+          <span>Ersatz</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= SCREEN 4: WIN ================= -->
+  <section id="screen-win" class="screen">
+    <div class="orbit-arena">
+      <div class="orbit-ring"></div>
+      <div class="win-center-trophy">🏆</div>
+      <div class="orbit-mover">
+        <div class="winner-badge">
+          <span class="winner-trophy">🏆</span>
+          <span id="winner-avatar-text" style="font-size:1.9rem;">🦊</span>
+          <span class="winner-text" id="winner-name-text">Sieger</span>
+        </div>
+      </div>
+    </div>
+    <div class="win-actions">
+      <button type="button" class="btn-primary-big" style="width:auto;padding:12px 26px;" data-action="start-game">🔄 Nochmal spielen</button>
+      <button type="button" class="pill-mini" style="padding:12px 22px;font-size:1.05rem;" data-action="open-setup">⚙️ Menü</button>
+    </div>
+  </section>
+
+  <!-- Explosion Overlay -->
+  <div id="boom-overlay">
+    <div class="shockwave" id="shockwave"></div>
+    <div class="boom-big-emoji">💥</div>
+    <div class="boom-label" id="boom-label">BUMM!</div>
+  </div>
+
+  <!-- In-Game Menu Modal -->
+  <div id="menu-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="setup-head">
+        <h2>☰ Spielmenü</h2>
+        <button type="button" class="pill-mini" data-action="close-menu">✕ Weiter</button>
+      </div>
+      <div class="setup-box">
+        <div class="setup-label"><span>Modus &amp; Ansicht wechseln</span></div>
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn mode-kids" data-action="set-mode" data-mode="kids">👨‍👩‍👧‍👦 Familie</button>
+          <button type="button" class="toggle-btn mode-adult" data-action="set-mode" data-mode="adult">🥂 Erwachsene 18+</button>
+        </div>
+        <div class="toggle-group">
+          <button type="button" class="toggle-btn dev-btn" data-action="set-device" data-device="tablet">📟 Tablet (180°/0°)</button>
+          <button type="button" class="toggle-btn dev-btn" data-action="set-device" data-device="phone">📱 Handy (0°)</button>
+        </div>
+      </div>
+      <div class="setup-box">
+        <div class="setup-label">
+          <span>Kategorien</span>
+          <div class="row-wrap">
+            <button type="button" class="chip-btn small" data-action="cats-all">Alle</button>
+            <button type="button" class="chip-btn small" data-action="cats-funny">Nur lustig</button>
+          </div>
+        </div>
+        <div class="row-wrap" id="menu-cat-grid"></div>
+      </div>
+      <div class="row-wrap" style="justify-content:space-between;">
+        <button type="button" class="chip-btn" data-action="start-game">🔄 Neue Runde</button>
+        <button type="button" class="chip-btn" data-action="open-setup">⚙️ Spieler ändern</button>
+        <button type="button" class="chip-btn" data-action="goto-intro">🏠 Startseite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avatar Picker Modal -->
+  <div id="avatar-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="setup-head">
+        <h2>Avatar wählen</h2>
+        <button type="button" class="pill-mini" data-action="close-avatar-modal">✕</button>
+      </div>
+      <div class="avatar-grid" id="avatar-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ================= SAFE STORAGE ================= */
+      const memStore = {};
+      function safeGet(key, fallback) {
+        try {
+          const v = localStorage.getItem(key);
+          return v !== null ? JSON.parse(v) : fallback;
+        } catch (e) {
+          return memStore[key] !== undefined ? memStore[key] : fallback;
+        }
+      }
+      function safeSet(key, val) {
+        memStore[key] = val;
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      /* ================= AVATARS ================= */
+      const AVATARS = [
+        "🦊","🐼","🦁","🐸","🦄","🐯","🐨","🐻","🐵","🐧",
+        "🦉","🦋","🐙","🐳","🚀","⭐","🔥","💎","🎉","🥂",
+        "🍀","⚡","🎸","🎯"
+      ];
+
+      /* ================= SOUND (WEB AUDIO) ================= */
+      let soundOn = true;
+      let audioCtx = null;
+
+      function unlockAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        } catch (e) {}
+      }
+
+      function playTone(freq, dur, type, vol, slide) {
+        if (!soundOn) return;
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          if (slide) osc.frequency.exponentialRampToValueAtTime(slide, now + dur);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(vol || 0.14, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        } catch (e) {}
+      }
+
+      function playTick(fast) {
+        playTone(fast ? 980 : 620, 0.045, "square", fast ? 0.09 : 0.055);
+      }
+
+      function playPass() {
+        playTone(460, 0.09, "triangle", 0.14, 780);
+      }
+
+      function playBoom() {
+        playTone(130, 0.55, "sawtooth", 0.25, 32);
+        setTimeout(function () { playTone(85, 0.65, "square", 0.18, 28); }, 60);
+      }
+
+      function playWin() {
+        var notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach(function (n, i) {
+          setTimeout(function () { playTone(n, 0.25, "triangle", 0.16); }, i * 110);
+        });
+      }
+
+      /* ================= TASK & QUESTION DATABASE ================= */
+      const LETTERS = ["A","B","D","E","F","G","H","K","L","M","N","P","R","S","T","W"];
+
+      function buildKidsTasks() {
+        var list = [];
+        var slfCats = [
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Stadt mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Land mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Fluss oder Meer mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Vorname mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Ding / Gegenstand mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Tier mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Essen oder Trinken mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Beruf mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Kleidungsstück mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Hobby oder Sportart mit dem Buchstaben {L}!" }
+        ];
+        LETTERS.forEach(function (L) {
+          slfCats.forEach(function (c) {
+            list.push({ cat: c.cat, text: c.tpl.replace("{L}", L) });
+          });
+        });
+
+        var twoTopics = [
+          "Tiere mit Fell","rote Früchte","Süßigkeiten","Schulsachen","Dinge im Bad",
+          "Dinge in der Küche","Wintersportarten","Sommersportarten","Fahrzeuge","Berufe",
+          "Märchenfiguren","Superhelden","Musikinstrumente","Dinge im Wald","Dinge am Strand",
+          "Planeten","Länder in Europa","Hauptstädte","Gemüsesorten","Käsesorten",
+          "Getränke ohne Alkohol","Dinge auf dem Spielplatz","Brettspiele","Tiere im Meer",
+          "Vögel","Insekten","Farben","Dinge im Auto","Dinge auf einer Party","Blumen",
+          "Bäume","Körperteile","Dinge im Schlafzimmer","Werkzeuge","Spielzeuge",
+          "Pizza-Beläge","Eissorten","Kuchensorten","Dinge zum Malen","Tiere auf dem Bauernhof",
+          "Dinge im Rucksack","Filmfiguren","Dinge in einer Tasche","Dinge mit Rädern",
+          "Dinge die leuchten","Dinge die kalt sind","Dinge die weich sind","Dinge die rund sind",
+          "Dinge die fliegen","Dinge im Zoo","Sachen zum Anziehen","Sachen für den Regen",
+          "Sachen für den Urlaub","Sachen im Kühlschrank","Dinge aus Holz","Dinge aus Metall",
+          "Dinge aus Glas","Dinge mit Knöpfen","Dinge die man essen kann","Namen mit M",
+          "Namen mit A","Namen mit S","Namen mit L","Städte in Deutschland","Dinge im Wohnzimmer",
+          "Tiere mit 4 Beinen","Tiere ohne Beine","Tiere mit Flügeln","Dinge die laut sind",
+          "Dinge die leise sind","Dinge in der Schule","Fächer in der Schule","Jahreszeiten-Sachen",
+          "Sachen im Garten","Sachen beim Camping","Sachen auf einem Fest","Geschenkideen",
+          "Sachen zum Basteln","Dinge mit Strom","Dinge die schwimmen","Dinge im Weltraum",
+          "Sachen im Supermarkt","Dinge zum Frühstück","Dinge zum Mittagessen","Dinge zum Abendessen"
+        ];
+        twoTopics.forEach(function (t) {
+          list.push({ cat: "⚡ Nenne 2…", text: "Nenne 2 " + t + "!" });
+          list.push({ cat: "⚡ Nenne 2…", text: "Schnell! 2 " + t + " aufzählen!" });
+        });
+
+        var funKids = [
+          "Mach ein lustiges Tiergeräusch!",
+          "Winke wie eine Königin oder ein König!",
+          "Mach eine super witzige Grimasse!",
+          "Reime ein Wort auf 'Baum'!",
+          "Reime ein Wort auf 'Katze'!",
+          "Reime ein Wort auf 'Stern'!",
+          "Reime ein Wort auf 'Ball'!",
+          "Reime ein Wort auf 'Haus'!",
+          "Reime ein Wort auf 'Nacht'!",
+          "Zähle rückwärts von 10 bis 1!",
+          "Klatsche 3x so schnell du kannst!",
+          "Mach ein Robotergeräusch!",
+          "Tu so, als würdest du eine Zitrone essen!",
+          "Mach ein Raketen-Geräusch beim Start!",
+          "Lache 2 Sekunden lang wie ein Bösewicht!",
+          "Buchstabiere deinen Vornamen rückwärts!",
+          "Nenne deinen Lieblingsfilm!",
+          "Nenne dein absolutes Lieblingsessen!",
+          "Welches Tier wärst du gern für einen Tag?",
+          "Erfinde sofort ein neues Fantasie-Wort!",
+          "Sag 'Fischers Fritz' so schnell du kannst!",
+          "Zeige mit den Händen, wie groß ein Elefant ist!",
+          "Nenne 2 Dinge, die dich zum Lachen bringen!",
+          "Nenne 2 Dinge, die du im Urlaub brauchst!"
+        ];
+        funKids.forEach(function (t) {
+          list.push({ cat: "😄 Lustig & Action", text: t });
+        });
+
+        var rhymes = ["Maus","Hund","Sonne","Tisch","Buch","Fisch","Hand","Brot","Licht","Zeit","Schnee","Wind","Gold","Herz","Kopf","Wald","Berg","See","Tag","Lied"];
+        rhymes.forEach(function (w) {
+          list.push({ cat: "😄 Lustig & Action", text: "Finde ein Reimwort auf „" + w + "“!" });
+        });
+
+        return list;
+      }
+
+      function buildAdultTasks() {
+        var list = [];
+        function add(cat, arr) {
+          arr.forEach(function (item) {
+            if (typeof item === "string") {
+              list.push({ cat: cat, text: item });
+            } else {
+              list.push({ cat: cat, text: item.q, answer: item.a });
+            }
+          });
+        }
+
+        add("😄 Lustig & Alltäglich", [
+          "Welches Superhelden-Talent wäre im normalen Alltag am praktischsten?",
+          "Was ist dein absoluter Lieblings-Snack, den du niemals teilen würdest?",
+          "Welches Wort benutzt du im Alltag viel zu oft?",
+          "Was war dein bisher lustigster Fehlkauf?",
+          "Wenn du eine Sache im Haushalt für immer abschaffen könntest: welche?",
+          "Welches Lied kannst du auswendig mitsingen?",
+          "Was ist deine größte Angewohnheit, über die andere lachen?",
+          "Welches Essen könntest du eine ganze Woche lang essen?",
+          "Was ist dein bester Trick gegen schlechte Laune?",
+          "Was machst du sofort, wenn du nach Hause kommst?",
+          "Was war dein verrücktestes Urlaubserlebnis?",
+          "Welche App auf deinem Handy nutzt du peinlich oft?",
+          "Was war das letzte Foto, das du mit dem Handy gemacht hast?",
+          "Welche Sprache würdest du über Nacht perfekt sprechen wollen?",
+          "Welches Brettspiel bringt am meisten Stimmung?",
+          "Wie trinkst du deinen Kaffee oder Tee am liebsten?",
+          "Welcher Film bringt dich jedes Mal wieder zum Lachen?",
+          "Was ist deine liebste Jahreszeit und warum?",
+          "Was war dein erster Berufswunsch als Kind?",
+          "Was würdest du mit einem Lottogewinn als Allererstes kaufen?",
+          "Wie oft drückst du morgens auf die Schlummertaste?",
+          "Welche Eissorte geht einfach immer?",
+          "Bist du eher Frühaufsteher oder Nachteule?",
+          "Was ist deine lustigste Panne in der Küche?",
+          "Was ist dein bester Anti-Stress-Tipp?",
+          "Welcher Song macht sofort gute Laune?"
+        ]);
+
+        add("🔥 Heikle Wahrheit", [
+          "Was ist die größte Notlüge, die du dieses Jahr erzählt hast?",
+          "Wen aus dieser Runde würdest du auf eine einsame Insel mitnehmen?",
+          "Was ist dein größtes Guilty Pleasure?",
+          "Hast du schon einmal so getan, als würdest du schlafen?",
+          "Was ist das Peinlichste, das du je bei Google gesucht hast?",
+          "Hast du schon einmal ein Geschenk weiterverschenkt?",
+          "Was ist deine schlimmste Angewohnheit im Alltag?",
+          "Hast du schon einmal eine Ausrede erfunden, um abzusagen?",
+          "Worauf bist du heimlich neidisch?",
+          "Hast du schon einmal bei einem Spiel heimlich geschummelt?",
+          "Was ist das Dümmste, wofür du je Geld ausgegeben hast?",
+          "Wem schuldest du eigentlich noch eine Antwort?",
+          "Hast du schon einmal einen Anruf absichtlich weggedrückt?"
+        ]);
+
+        add("🍻 Ich hab noch nie…", [
+          "Ich hab noch nie beim Singen unter der Dusche ein Konzert gegeben.",
+          "Ich hab noch nie eine Nachricht sofort nach dem Senden bereut.",
+          "Ich hab noch nie so getan, als wäre ich am Telefon.",
+          "Ich hab noch nie vergessen, wo ich mein Auto geparkt habe.",
+          "Ich hab noch nie im Pyjama den Müll rausgebracht.",
+          "Ich hab noch nie jemandem gewinkt, der gar nicht mich gemeint hat.",
+          "Ich hab noch nie mein Handy in der eigenen Wohnung ewig gesucht.",
+          "Ich hab noch nie morgens den Wecker komplett überhört.",
+          "Ich hab noch nie im Kino das Popcorn vor dem Film aufgegessen.",
+          "Ich hab noch nie eine Pflanze eingehen lassen.",
+          "Ich hab noch nie versucht, eine Tür zu ziehen, an der 'Drücken' stand.",
+          "Ich hab noch nie meine eigene Brille gesucht, während sie auf meinem Kopf saß."
+        ]);
+
+        add("⚖️ Entweder / Oder", [
+          "Nie wieder Schokolade oder nie wieder Pizza?",
+          "Immer zu früh oder immer zu spät kommen?",
+          "Gedanken lesen können oder unsichtbar sein?",
+          "Ein Jahr ohne Handy oder ein Jahr ohne Urlaub?",
+          "Nur noch flüstern oder nur noch schreien?",
+          "Immer Sommer oder immer Winter?",
+          "Fliegen können oder unter Wasser atmen?",
+          "Berge oder Meer?",
+          "Nie wieder Kaffee oder nie wieder Alkohol?",
+          "Nie wieder Wäsche waschen oder nie wieder abwaschen?"
+        ]);
+
+        add("👉 Wer aus der Runde…?", [
+          "Wer würde am ehesten bei einem Horrorfilm laut schreien?",
+          "Wer verliert am ehesten seinen Schlüssel?",
+          "Wer ist am häufigsten zu spät?",
+          "Wer würde auf einer einsamen Insel überleben?",
+          "Wer kann am besten kochen?",
+          "Wer schläft heute als Erstes ein?",
+          "Wer erzählt die besten Geschichten?",
+          "Wer vergisst am ehesten zurückzuschreiben?",
+          "Wer hat heute die beste Partylaune?"
+        ]);
+
+        add("❤️ Liebe, Flirt & Ex", [
+          "Was war der schlechteste Anmachspruch, den du je gehört hast?",
+          "Worauf achtest du beim ersten Eindruck zuerst?",
+          "Was ist ein absolutes No-Go beim ersten Date?",
+          "Glaubst du an Liebe auf den ersten Blick?",
+          "Was ist dir wichtiger: Humor oder gemeinsame Hobbys?",
+          "Welches Kompliment hörst du am allerliebsten?"
+        ]);
+
+        add("🎉 Party, Alkohol & Absturz", [
+          "Was ist dein liebster Party-Drink?",
+          "Was ist dein bestes Hausmittel gegen einen Kater?",
+          "Welcher Party-Song bringt dich sofort auf die Tanzfläche?",
+          "Was ist dein Lieblings-Mitternachtssnack?",
+          "Lieber kleine gemütliche Hausparty oder großer Club?"
+        ]);
+
+        add("🧠 Erwachsenen-Quiz", [
+          { q: "Wie viele Bundesländer hat Deutschland?", a: "16 Bundesländer." },
+          { q: "Wie heißt die Hauptstadt von Australien?", a: "Canberra." },
+          { q: "Welches Tier ist das schnellste an Land?", a: "Der Gepard." },
+          { q: "Wie viele Planeten hat unser Sonnensystem?", a: "8 Planeten." },
+          { q: "Welcher Fluss fließt durch Paris?", a: "Die Seine." },
+          { q: "Wie viele Tage hat ein Schaltjahr?", a: "366 Tage." },
+          { q: "Welches Element hat das Symbol 'O'?", a: "Sauerstoff (Oxygen)." },
+          { q: "Wie heißt der höchste Berg der Welt?", a: "Mount Everest." },
+          { q: "In welchem Land liegt die Stadt Prag?", a: "Tschechien." },
+          { q: "Wie viele Knochen hat ein erwachsener Mensch?", a: "206 Knochen." },
+          { q: "Wie heißt die Hauptstadt von Kanada?", a: "Ottawa." },
+          { q: "Welches Edelmetall hat das Symbol 'Au'?", a: "Gold." }
+        ]);
+
+        add("💬 Beichte & Geständnis", [
+          "Gestehe einen kleinen Küchen-Unfall!",
+          "Hast du schon mal heimlich etwas gegessen, das jemand anderem gehörte?",
+          "Welches Kleidungsstück liegt seit Jahren ungetragen im Schrank?",
+          "Was war die faulste Ausrede, die du je benutzt hast?"
+        ]);
+
+        add("🎭 Pantomime", [
+          "Zwiebel schneiden (mit tränenden Augen)",
+          "Festsitzendes Marmeladenglas aufdrehen",
+          "Weinflasche mit Korkenzieher öffnen",
+          "Sektkorken knallen lassen",
+          "Übervollen Koffer zudrücken",
+          "Mücke im Schlafzimmer jagen",
+          "Rückwärts einparken",
+          "Auf Glatteis balancieren",
+          "Barfuß auf einen Legostein treten",
+          "Kopfhörerkabel entwirren"
+        ]);
+
+        add("😈 Mutprobe & Blödsinn", [
+          "Sprich deinen nächsten Satz wie ein Nachrichtensprecher!",
+          "Mach deinem Nachbarn ein übertriebenes Kompliment!",
+          "Mach 3 Sekunden Luft-Gitarre!",
+          "Imitiere kurz einen Staubsauger!",
+          "Lache 2 Sekunden wie ein Bösewicht!"
+        ]);
+
+        return list;
+      }
+
+      function appendCleanTasks(kidsList, adultList) {
+        function addK(cat, arr) {
+          arr.forEach(function (t) { kidsList.push({ cat: cat, text: t }); });
+        }
+        addK("🎭 Pantomime", [
+          "Zähne putzen","Haare kämmen","Eis schlecken","Banane schälen",
+          "Spaghetti essen","Fahrrad fahren","Schwimmen","Fußball schießen",
+          "Gitarre spielen","Trommeln","Seil springen","Geschenk auspacken",
+          "Frosch hüpft","Pinguin watschelt","Elefant mit Rüssel","Affe kratzt sich",
+          "Hase hoppelt","Känguru springt","Vogel fliegt","Katze putzt sich"
+        ]);
+        addK("😄 Lustig & Action", [
+          "Mach ein lustiges Frosch-Geräusch!","Summ deinen Lieblingssong!",
+          "Steh kurz wie ein Flamingo auf einem Bein!","Winke wie ein Roboter!",
+          "Mach ein lautes Löwen-Brüllen!","Klopfe einen Rhythmus auf den Tisch!",
+          "Dreh dich einmal langsam im Kreis!","Mach eine Verbeugung wie im Theater!"
+        ]);
+      }
+
+      function boostEveryCategoryPlus300(adultList) {
+        var seen = {};
+        adultList.forEach(function (c) { seen[c.cat + "||" + c.text] = true; });
+
+        function addUnique(cat, text, answer) {
+          var key = cat + "||" + text;
+          if (!seen[key]) {
+            seen[key] = true;
+            var obj = { cat: cat, text: text };
+            if (answer) obj.answer = answer;
+            adultList.push(obj);
+          }
+        }
+
+        function ensurePlus300(cat, generatorList) {
+          var before = adultList.filter(function (c) { return c.cat === cat; }).length;
+          var target = before + 300;
+          for (var i = 0; i < generatorList.length; i++) {
+            if (adultList.filter(function (c) { return c.cat === cat; }).length >= target) break;
+            var g = generatorList[i];
+            if (typeof g === "string") addUnique(cat, g);
+            else addUnique(cat, g.q, g.a);
+          }
+        }
+
+        var alltgThemen = [
+          "Frühstück","Mittagessen","Abendessen","Kaffee","Tee","Pizza","Burger","Pasta","Sushi","Schokolade",
+          "Eis","Kuchen","Chips","Popcorn","Obst","Gemüse","Salat","Suppe","Käse","Brot",
+          "Urlaub","Strand","Berge","Camping","Hotel","Flugzeug","Zug","Auto","Fahrrad","Städtetrip",
+          "Kino","Netflix","YouTube","Spotify","Podcast","Hörbuch","Buch","Zeitung","Brettspiel","Kartenspiel",
+          "Handy","Laptop","Kopfhörer","Fernseher","Wecker","Kühlschrank","Waschmaschine","Staubsauger","Spiegel","Sofa",
+          "Sommer","Winter","Frühling","Herbst","Regen","Schnee","Sonne","Wind","Gewitter","Hitze",
+          "Montag","Freitag","Samstag","Sonntag","Feierabend","Geburtstag","Silvester","Weihnachten","Ostern","Wochenende"
+        ];
+        var alltgFragen = [
+          "Was ist dein Favorit bei: {T}?",
+          "Was nervt dich am meisten bei: {T}?",
+          "Ein Wort, das zu „{T}“ passt?",
+          "Kurz ehrlich: Top oder Flop — {T}?",
+          "Was darf bei „{T}“ nie fehlen?"
+        ];
+        var funnyPool = [];
+        alltgFragen.forEach(function (tpl) {
+          alltgThemen.forEach(function (th) { funnyPool.push(tpl.replace("{T}", th)); });
+        });
+        ensurePlus300("😄 Lustig & Alltäglich", funnyPool);
+
+        var truthThemen = [
+          "der Arbeit","der Schule","dem Urlaub","einem Date","der Familie","Freunden","Nachbarn","dem Einkauf","dem Sport","einer Feier",
+          "Silvester","Weihnachten","einem Geburtstag","dem Kochen","dem Putzen","einem Spiel","einem Film","einer Serie","dem Handy","dem Auto"
+        ];
+        var truthTpl = [
+          "Schon mal geschummelt bei {T}?",
+          "Schon mal verschlafen vor {T}?",
+          "Schon mal eine Ausrede erfunden für {T}?",
+          "Schon mal heimlich gelacht bei {T}?",
+          "Schon mal was vergessen bei {T}?",
+          "Schon mal geflunkert bei {T}?",
+          "Schon mal geärgert über {T}?",
+          "Was war peinlich bei {T}?",
+          "Ehrlich: Liebst oder hasst du {T}?",
+          "Hast du eine lustige Story von {T}?",
+          "Schon mal zu spät gekommen zu {T}?",
+          "Schon mal spontan abgesagt bei {T}?",
+          "Schon mal heimlich genascht bei {T}?",
+          "Schon mal die Geduld verloren bei {T}?",
+          "Was war dein bester Moment bei {T}?"
+        ];
+        var truthPool = [];
+        truthTpl.forEach(function (tpl) {
+          truthThemen.forEach(function (th) { truthPool.push(tpl.replace("{T}", th)); });
+        });
+        ensurePlus300("🔥 Heikle Wahrheit", truthPool);
+
+        var nhieVerbs = [
+          "vergessen","verloren","kaputt gemacht","verwechselt","fallengelassen",
+          "versteckt","gesucht","verpasst","zu spät bemerkt","doppelt gekauft",
+          "verschenkt","liegen gelassen","ausgeliehen","nicht zurückgegeben","verbrannt"
+        ];
+        var nhieNouns = [
+          "einen Schlüssel","mein Handy","eine Brille","einen Schirm","einen Namen",
+          "ein Passwort","einen Termin","einen Geburtstag","einen Einkaufszettel","ein Kabel",
+          "eine Socke","meine Karte","den Code","einen Weg","eine Nachricht",
+          "ein Foto","eine Quittung","einen Gutschein","ein Buch","einen Stift"
+        ];
+        var nhiePool = [];
+        nhieVerbs.forEach(function (v) {
+          nhieNouns.forEach(function (n) { nhiePool.push("Ich hab noch nie " + n + " " + v + "."); });
+        });
+        ensurePlus300("🍻 Ich hab noch nie…", nhiePool);
+
+        var eoA = ["Pizza","Kaffee","Sommer","Hund","Berge","Buch","Kino","Süß","Auto","Bier","Sekt","Tee","Pasta","Frühstück","Dusche","Morgen","Stadt","Karte","Regen","Sport"];
+        var eoB = ["Burger","Kakao","Winter","Katze","Strand","Film","Theater","Salzig","Zug","Wein","Cocktail","Limo","Sushi","Abendessen","Badewanne","Abend","Land","Bar","Schnee","Sofa"];
+        var eoPool = [];
+        eoA.forEach(function (a) {
+          eoB.forEach(function (b) { if (a !== b) eoPool.push(a + " oder " + b + "?"); });
+        });
+        ensurePlus300("⚖️ Entweder / Oder", eoPool);
+
+        var whoList = [
+          "kommt zuerst zu spät","verliert den Schlüssel","lacht am lautesten","schläft zuerst ein","kocht am besten",
+          "hat die besten Ausreden","vergisst schnell Namen","macht die meisten Fotos","gewinnt im Lotto","verläuft sich mit Navi",
+          "kennt die meisten Songs","schaut die meisten Serien","hat die ordentlichste Wohnung","ist Morgenmuffel","gibt gern Trinkgeld",
+          "tanzt als Erstes","isst das letzte Stück","hat immer Hunger","ist immer pünktlich","kann gut singen",
+          "liest die meisten Bücher","trinkt am meisten Kaffee","hat immer ein Ladekabel","vergisst zurückzuschreiben","hat gute Laune",
+          "macht den besten Kaffee","ist ein echter Sparfuchs","reist am liebsten","macht gern Sport","hat viele Pflanzen",
+          "hat Angst vor Spinnen","sammelt irgendwas","schaut Horrorfilme","liebt Brettspiele","erzählt gern Witze"
+        ];
+        var whoPre = ["Wer in der Runde","Wer hier","Wer von uns","Wer heute","Wer meistens","Wer garantiert","Wer am ehesten","Wer auf keinen Fall","Wer am liebsten"];
+        var whoPool = [];
+        whoPre.forEach(function (p) {
+          whoList.forEach(function (w) { whoPool.push(p + " " + w + "?"); });
+        });
+        ensurePlus300("👉 Wer aus der Runde…?", whoPool);
+
+        var loveWords = ["Humor","Ehrlichkeit","Spontaneität","Kochen","Reisen","Musik","Treue","Geduld","Mut","Lächeln","Komplimente","Zeit zu zweit","Nachrichten","Überraschungen","Umarmungen","Küssen","Tanzen","Spaziergänge","Abendessen","Kino"];
+        var loveTpl = [
+          "Wie wichtig ist dir {W}?","Pluspunkt beim Date: {W}?","Dealbreaker ohne {W}?","Erster Eindruck — zählt {W}?","Was bedeutet für dich {W}?",
+          "Romantisch oder egal: {W}?","Wann zeigt jemand {W}?","Bist du gut in {W}?","Was magst du an {W}?","Braucht jede Beziehung {W}?",
+          "Zeigt man Liebe durch {W}?","Ist {W} heute noch wichtig?","Fällt dir bei {W} jemand ein?","Was ist dein Tipp für {W}?","Lieber viel oder wenig {W}?"
+        ];
+        var lovePool = [];
+        loveTpl.forEach(function (tpl) {
+          loveWords.forEach(function (w) { lovePool.push(tpl.replace("{W}", w)); });
+        });
+        ensurePlus300("❤️ Liebe, Flirt & Ex", lovePool);
+
+        var partyWords = ["Sekt","Bier","Wein","Cocktail","Longdrink","Shot","Limo","Wasser","Musik","DJ","Tanzfläche","Konfetti","Feuerwerk","Chips","Salzstangen","Pizza","Döner","Kater","Taxi","Playlist"];
+        var partyTpl = [
+          "Darf bei der Party fehlen: {W}?","Ja oder Nein: {W}?","Dein Favorit bei {W}?","Bestes Erlebnis mit {W}?","Ohne {W} geht nix?",
+          "Was fällt dir ein zu {W}?","Wichtig auf einer Party: {W}?","Zuviel von {W} schon erlebt?","Was gehört zu {W}?","Nenne eine Sorte/Art: {W}!",
+          "Dein Tipp für {W}?","Gut für die Stimmung: {W}?","Eher früh oder spät: {W}?","Muss das sein: {W}?","Kurz bewerten (1–10): {W}!"
+        ];
+        var partyPool = [];
+        partyTpl.forEach(function (tpl) {
+          partyWords.forEach(function (w) { partyPool.push(tpl.replace("{W}", w)); });
+        });
+        ensurePlus300("🎉 Party, Alkohol & Absturz", partyPool);
+
+        var quizPool = [];
+        for (var a = 6; a <= 25; a++) {
+          for (var b = 4; b <= 18; b++) {
+            quizPool.push({ q: "Schnell gerechnet: " + a + " + " + b + " = ?", a: String(a + b) });
+          }
+        }
+        ensurePlus300("🧠 Erwachsenen-Quiz", quizPool);
+
+        var beichteV = ["heimlich genascht","nicht aufgeräumt","zu viel bestellt","zu spät bezahlt","nicht angerufen","aus Faulheit abgesagt","vergessen zu gießen","falsch geparkt","etwas verschoben","zu lang geschlafen","zu lang gezockt","zu lang gescrollt","heimlich geshoppt","etwas verbummelt","nicht geputzt"];
+        var beichteT = ["heute","gestern","diese Woche","letztes Wochenende","im Urlaub","im Büro","zu Hause","bei Freunden","im Sommer","im Winter","auf einer Feier","morgens","abends","nachts","spontan","mit Absicht","aus Versehen","noch nie","schon oft","dieses Jahr"];
+        var beichtePool = [];
+        beichteV.forEach(function (v) {
+          beichteT.forEach(function (t) { beichtePool.push("Gestehe: " + t + " " + v + "?"); });
+        });
+        ensurePlus300("💬 Beichte & Geständnis", beichtePool);
+
+        var mimeVerbs = ["essen","trinken","suchen","kaufen","werfen","fangen","tragen","putzen","öffnen","schließen","singen","malen","tanzen","kochen","schlafen"];
+        var mimeObjs = ["Apfel","Banane","Suppe","Eis","Kaffee","Ball","Koffer","Regenschirm","Buch","Handy","Gitarre","Fahrrad","Hund","Katze","Geschenk","Zitrone","Pizza","Hut","Schuh","Tür"];
+        var mimePool = [];
+        mimeVerbs.forEach(function (v) {
+          mimeObjs.forEach(function (o) { mimePool.push(o + " " + v); });
+        });
+        ensurePlus300("🎭 Pantomime", mimePool);
+
+        var mutAct = ["klatschen","zwinkern","winken","summen","lachen","flüstern","nicken","schnipsen","klopfen","lächeln","grinsen","pfeifen","zählen","reimen","strahlen"];
+        var mutStyle = ["wie ein Roboter","wie ein König","wie ein Pirat","wie im Film","ganz leise","ganz langsam","blitzschnell","super dramatisch","wie ein Profi","mit großer Geste","zweimal kurz","dreimal hintereinander","im Takt","ohne zu lachen","rückwärts","wie ein Nachrichtensprecher","wie ein Geheimagent","mit tiefer Stimme","fröhlich","cool"];
+        var mutPool = [];
+        mutAct.forEach(function (ac) {
+          mutStyle.forEach(function (s) { mutPool.push("Kurz " + ac + " — " + s + "!"); });
+        });
+        ensurePlus300("😈 Mutprobe & Blödsinn", mutPool);
+      }
+
+      const DECKS = {
+        kids: buildKidsTasks(),
+        adult: buildAdultTasks()
+      };
+      appendCleanTasks(DECKS.kids, DECKS.adult);
+      boostEveryCategoryPlus300(DECKS.adult);
+
+      function getCategories(mode) {
+        var counts = {};
+        DECKS[mode].forEach(function (t) { counts[t.cat] = (counts[t.cat] || 0) + 1; });
+        return Object.keys(counts).map(function (cat) { return { name: cat, count: counts[cat] }; });
+      }
+
+      /* ================= STATE ================= */
+      var state = {
+        mode: safeGet("pb_mode", "kids"),
+        device: safeGet("pb_device", "tablet"),
+        pCount: safeGet("pb_pcount", 4),
+        lives: safeGet("pb_lives", 3),
+        players: safeGet("pb_players", [
+          { name: "Alex", avatar: "🦊", isChild: false, age: 18 },
+          { name: "Mara", avatar: "🐼", isChild: false, age: 18 },
+          { name: "Tim", avatar: "🦁", isChild: true,  age: 10 },
+          { name: "Lisa", avatar: "🦄", isChild: true,  age: 7 },
+          { name: "Max", avatar: "🐸", isChild: true,  age: 14 },
+          { name: "Jule", avatar: "🐯", isChild: false, age: 18 }
+        ]),
+        activeCats: {
+          kids: safeGet("pb_cats_kids", null),
+          adult: safeGet("pb_cats_adult", null)
+        },
+        roundPlayers: [],
+        currentIdx: 0,
+        dir: 1,
+        currentCard: null,
+        revealQuiz: false,
+        bombPaused: false,
+        mimeRevealed: false,
+        bag: [],
+        bombTimer: null,
+        tickTimer: null,
+        bombRemainingMs: 0,
+        inRound: false,
+        editingAvatarIdx: 0
+      };
+
+      function ensureActiveCats(mode) {
+        var all = getCategories(mode).map(function (c) { return c.name; });
+        if (!Array.isArray(state.activeCats[mode]) || state.activeCats[mode].length === 0) {
+          state.activeCats[mode] = all.slice();
+        } else {
+          state.activeCats[mode] = state.activeCats[mode].filter(function (c) { return all.indexOf(c) !== -1; });
+          if (state.activeCats[mode].length === 0) state.activeCats[mode] = all.slice();
+        }
+      }
+      ensureActiveCats("kids");
+      ensureActiveCats("adult");
+
+      function getFilteredDeck(mode) {
+        ensureActiveCats(mode);
+        var set = state.activeCats[mode];
+        var res = DECKS[mode].filter(function (t) { return set.indexOf(t.cat) !== -1; });
+        return res.length > 0 ? res : DECKS[mode];
+      }
+
+      /* ================= UI SYNC ================= */
+      function showScreen(id) {
+        document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("active"); });
+        var target = document.getElementById(id);
+        if (target) target.classList.add("active");
+
+        var topBar = document.getElementById("global-top-bar");
+        var backBtn = document.getElementById("btn-back-intro");
+        if (id === "screen-game") {
+          topBar.style.display = "none";
+        } else {
+          topBar.style.display = "flex";
+          backBtn.style.display = id === "screen-setup" ? "inline-flex" : "none";
+        }
+      }
+
+      function applyDeviceAndMode() {
+        document.body.classList.toggle("device-phone", state.device === "phone");
+        document.body.classList.toggle("device-tablet", state.device !== "phone");
+
+        document.querySelectorAll('[data-action="set-mode"]').forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-mode") === state.mode);
+        });
+        document.querySelectorAll('[data-action="set-device"]').forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-device") === state.device);
+        });
+
+        var totalAll = DECKS.kids.length + DECKS.adult.length;
+        var activeDeck = getFilteredDeck(state.mode);
+        var introCount = document.getElementById("intro-count-pill");
+        if (introCount) introCount.textContent = "📚 " + totalAll + " Aufgaben";
+        var setupCount = document.getElementById("setup-active-count");
+        if (setupCount) setupCount.textContent = "Aktiv: " + activeDeck.length + " Fragen";
+
+        var modeLbl = document.getElementById("hub-mode-label");
+        if (modeLbl) modeLbl.textContent = state.mode === "adult" ? "🥂 Erwachsene 18+" : "👨‍👩‍👧‍👦 Familie";
+        var countLbl = document.getElementById("hub-count-label");
+        if (countLbl) countLbl.textContent = activeDeck.length + " aktive Fragen";
+
+        renderCatChips("setup-cat-grid");
+        renderCatChips("menu-cat-grid");
+      }
+
+      function renderCatChips(containerId) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        ensureActiveCats(state.mode);
+        var cats = getCategories(state.mode);
+        var active = state.activeCats[state.mode];
+        el.innerHTML = "";
+        cats.forEach(function (c) {
+          var isOn = active.indexOf(c.name) !== -1;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-btn small " + (isOn ? "cat-on" : "cat-off");
+          btn.setAttribute("data-action", "toggle-cat");
+          btn.setAttribute("data-cat", c.name);
+          btn.textContent = c.name + " (" + c.count + ")";
+          el.appendChild(btn);
+        });
+      }
+
+      function hasActiveKids() {
+        for (var i = 0; i < state.pCount; i++) {
+          var p = state.players[i];
+          if (!p) continue;
+          var isKid = (typeof p.isChild === "boolean") ? p.isChild : (typeof p.age === "number" && p.age < 18);
+          if (isKid) return true;
+        }
+        return false;
+      }
+
+      function enforceFamilyIfKids() {
+        if (hasActiveKids() && state.mode !== "kids") {
+          state.mode = "kids";
+          safeSet("pb_mode", "kids");
+          ensureActiveCats("kids");
+        }
+      }
+
+      function renderSetupPlayers() {
+        var grid = document.getElementById("setup-players-grid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        for (var i = 0; i < state.pCount; i++) {
+          (function (idx) {
+            var p = state.players[idx];
+            var row = document.createElement("div");
+            row.className = "player-edit";
+
+            var avBtn = document.createElement("button");
+            avBtn.type = "button";
+            avBtn.className = "av-pick-btn";
+            avBtn.textContent = p.avatar;
+            avBtn.setAttribute("data-action", "open-avatar");
+            avBtn.setAttribute("data-pidx", String(idx));
+
+            var inp = document.createElement("input");
+            inp.type = "text";
+            inp.className = "name-input";
+            inp.maxLength = 14;
+            inp.value = p.name;
+            inp.placeholder = "Spieler " + (idx + 1);
+            inp.addEventListener("input", function () {
+              state.players[idx].name = inp.value.trim() || ("Spieler " + (idx + 1));
+              safeSet("pb_players", state.players);
+            });
+
+            var isKid = (typeof p.isChild === "boolean") ? p.isChild : (typeof p.age === "number" && p.age < 18);
+            p.isChild = isKid;
+
+            var roleBtn = document.createElement("button");
+            roleBtn.type = "button";
+            roleBtn.className = "role-btn " + (isKid ? "is-kid" : "is-adult");
+            roleBtn.textContent = isKid ? "🧒 Kind" : "🧑 Erw.";
+            roleBtn.title = "Umschalten zwischen Erwachsen (ohne Alter) und Kind (mit Alter)";
+            roleBtn.addEventListener("click", function () {
+              state.players[idx].isChild = !isKid;
+              if (state.players[idx].isChild) {
+                var cur = parseInt(state.players[idx].age, 10);
+                state.players[idx].age = (!isNaN(cur) && cur >= 4 && cur <= 17) ? cur : 10;
+              } else {
+                state.players[idx].age = 18;
+              }
+              safeSet("pb_players", state.players);
+              enforceFamilyIfKids();
+              applyDeviceAndMode();
+              renderSetupPlayers();
+            });
+
+            row.appendChild(avBtn);
+            row.appendChild(inp);
+            row.appendChild(roleBtn);
+
+            if (isKid) {
+              var ageInp = document.createElement("input");
+              ageInp.type = "number";
+              ageInp.className = "age-input";
+              ageInp.min = 4;
+              ageInp.max = 17;
+              ageInp.title = "Alter des Kindes (4–17)";
+              ageInp.placeholder = "Alter";
+              var safeAge = (typeof p.age === "number" && p.age >= 4 && p.age <= 17) ? p.age : 10;
+              ageInp.value = safeAge;
+              ageInp.addEventListener("input", function () {
+                var val = parseInt(ageInp.value, 10);
+                if (!isNaN(val)) {
+                  state.players[idx].age = Math.max(4, Math.min(17, val));
+                  safeSet("pb_players", state.players);
+                }
+              });
+              row.appendChild(ageInp);
+            }
+            grid.appendChild(row);
+          })(i);
+        }
+
+        document.querySelectorAll('[data-action="set-pcount"]').forEach(function (b) {
+          b.classList.toggle("active", Number(b.getAttribute("data-count")) === state.pCount);
+        });
+        document.querySelectorAll('[data-action="set-lives"]').forEach(function (b) {
+          b.classList.toggle("active", Number(b.getAttribute("data-lives")) === state.lives);
+        });
+      }
+
+      /* ================= GAMEPLAY ================= */
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function refillBag() {
+        state.bag = shuffle(getFilteredDeck(state.mode));
+      }
+
+      const FAMILY_SAFE_ADULT_CATS = [
+        "😄 Lustig & Alltäglich",
+        "🧠 Erwachsenen-Quiz",
+        "⚖️ Entweder / Oder",
+        "🎭 Pantomime"
+      ];
+
+      function isFamilySafeAdultCard(card) {
+        if (!card) return false;
+        if (FAMILY_SAFE_ADULT_CATS.indexOf(card.cat) === -1) return false;
+        var low = (card.text || "").toLowerCase();
+        var blocked = ["alkohol","kater","absturz","cocktail","bier","schnaps","sekt","flirt","ex","date","anmach","sex","bett","kuss","wein","longdrink","shot"];
+        for (var i = 0; i < blocked.length; i++) {
+          if (low.indexOf(blocked[i]) !== -1) return false;
+        }
+        return true;
+      }
+
+      function pickCardForActivePlayer() {
+        var active = state.roundPlayers[state.currentIdx];
+        if (!active || state.mode === "adult") {
+          if (state.bag.length === 0) refillBag();
+          return state.bag.pop();
+        }
+        ensureActiveCats("kids");
+        var activeKidsCats = state.activeCats.kids;
+        if (active.isChild) {
+          var age = (typeof active.age === "number") ? active.age : 10;
+          var pool = getFilteredDeck("kids");
+          var ageLabel = "";
+          if (age <= 8) {
+            ageLabel = "🧒 Kind (" + age + " J.) · ";
+            var easy = pool.filter(function (c) {
+              return c.cat.indexOf("Lustig") !== -1 || c.cat.indexOf("Nenne 2") !== -1 || c.cat.indexOf("Pantomime") !== -1;
+            });
+            if (easy.length > 0) pool = easy;
+          } else if (age <= 10) {
+            ageLabel = "🧒 Kind (" + age + " J.) · ";
+            var mid = pool.filter(function (c) {
+              if (c.cat.indexOf("Stadt") !== -1) return !/[CQXY]!?$/.test(c.text);
+              return true;
+            });
+            if (mid.length > 0) pool = mid;
+          } else {
+            ageLabel = "🧑 Jugend (" + age + " J.) · ";
+          }
+          var card = pool[Math.floor(Math.random() * pool.length)];
+          return { cat: ageLabel + card.cat, text: card.text, answer: card.answer };
+        } else {
+          var famAdults = DECKS.adult.filter(function (c) {
+            if (!isFamilySafeAdultCard(c)) return false;
+            if (c.cat.indexOf("Lustig") !== -1) {
+              return activeKidsCats.some(function (k) { return k.indexOf("Lustig") !== -1; });
+            }
+            return true;
+          });
+          if (famAdults.length === 0) famAdults = DECKS.adult.filter(isFamilySafeAdultCard);
+          if (famAdults.length === 0) famAdults = getFilteredDeck("kids");
+          var aCard = famAdults[Math.floor(Math.random() * famAdults.length)];
+          return { cat: "👨‍👩‍👧‍👦 Familie · " + aCard.cat, text: aCard.text, answer: aCard.answer };
+        }
+      }
+
+      function isCurrentPantomime() {
+        return !!(state.currentCard && state.currentCard.cat && state.currentCard.cat.indexOf("Pantomime") !== -1);
+      }
+
+      function stopBombTimers() {
+        if (state.bombTimer) { clearTimeout(state.bombTimer); state.bombTimer = null; }
+        if (state.tickTimer) { clearInterval(state.tickTimer); state.tickTimer = null; }
+      }
+
+      function startBombFuse(msOverride) {
+        stopBombTimers();
+        var total = msOverride || (30000 + Math.floor(Math.random() * 90000)); // 30–120 s
+        state.bombRemainingMs = total;
+        var core = document.getElementById("bomb-core");
+        if (core) {
+          core.classList.remove("fast");
+          core.classList.remove("paused");
+        }
+
+        var startTs = Date.now();
+        state.tickTimer = setInterval(function () {
+          var elapsed = Date.now() - startTs;
+          var rem = total - elapsed;
+          state.bombRemainingMs = Math.max(0, rem);
+          var isFast = rem < 8000;
+          if (core) core.classList.toggle("fast", isFast);
+          playTick(isFast);
+        }, 620);
+
+        state.bombTimer = setTimeout(function () {
+          explodeBomb();
+        }, total);
+      }
+
+      function drawCard() {
+        state.currentCard = pickCardForActivePlayer();
+        state.revealQuiz = false;
+        state.mimeRevealed = false;
+        if (isCurrentPantomime()) {
+          var curRem = (state.bombRemainingMs || 30000) + 15000;
+          stopBombTimers();
+          state.bombRemainingMs = curRem;
+          state.bombPaused = true;
+          playTone(420, 0.09, "triangle", 0.12, 320);
+        } else {
+          state.bombPaused = false;
+        }
+        renderGameUI();
+      }
+
+      function startGame() {
+        unlockAudio();
+        stopBombTimers();
+        enforceFamilyIfKids();
+        applyDeviceAndMode();
+        document.getElementById("menu-modal").classList.remove("show");
+        state.roundPlayers = [];
+        for (var i = 0; i < state.pCount; i++) {
+          var pObj = state.players[i];
+          var isKid = (typeof pObj.isChild === "boolean") ? pObj.isChild : (typeof pObj.age === "number" && pObj.age < 18);
+          var rawAge = parseInt(pObj.age, 10);
+          state.roundPlayers.push({
+            name: pObj.name,
+            avatar: pObj.avatar,
+            isChild: isKid,
+            age: isKid ? (isNaN(rawAge) ? 10 : Math.max(4, Math.min(17, rawAge))) : 18,
+            lives: state.lives
+          });
+        }
+        state.currentIdx = Math.floor(Math.random() * state.roundPlayers.length);
+        state.dir = 1;
+        state.inRound = true;
+        refillBag();
+        showScreen("screen-game");
+        startBombFuse();
+        drawCard();
+        renderGameUI();
+      }
+
+      function nextAliveIndex(fromIdx, step) {
+        var n = state.roundPlayers.length;
+        for (var k = 1; k <= n; k++) {
+          var idx = (fromIdx + step * k + n * 10) % n;
+          if (state.roundPlayers[idx].lives > 0) return idx;
+        }
+        return fromIdx;
+      }
+
+      function passBomb() {
+        if (!state.inRound) return;
+        var wasPaused = !!state.bombPaused;
+        playPass();
+        state.currentIdx = nextAliveIndex(state.currentIdx, state.dir);
+        drawCard();
+        if (wasPaused && !isCurrentPantomime()) {
+          startBombFuse(Math.max(5000, state.bombRemainingMs || 30000));
+        }
+      }
+
+      function extraTick() {
+        if (!state.inRound) return;
+        playTone(360, 0.14, "sawtooth", 0.14, 520);
+        var newRem = Math.max(5000, state.bombRemainingMs - 1500);
+        startBombFuse(newRem);
+        state.currentIdx = nextAliveIndex(state.currentIdx, state.dir);
+        drawCard();
+      }
+
+      function spawnBurst(cx, cy, count, glyphs) {
+        var set = glyphs || ["💥","🔥","✨","🎆","⭐","🎉","🟡","🔴"];
+        for (var i = 0; i < count; i++) {
+          var el = document.createElement("span");
+          el.className = "fx-particle";
+          el.textContent = set[i % set.length];
+          var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          var dist = 80 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.5;
+          el.style.left = cx + "px";
+          el.style.top = cy + "px";
+          el.style.setProperty("--tx", (Math.cos(angle) * dist).toFixed(1) + "px");
+          el.style.setProperty("--ty", (Math.sin(angle) * dist).toFixed(1) + "px");
+          el.style.setProperty("--rot", (Math.random() * 540 - 270).toFixed(0) + "deg");
+          el.style.setProperty("--dur", (0.75 + Math.random() * 0.55).toFixed(2) + "s");
+          document.body.appendChild(el);
+          setTimeout(function (node) { node.remove(); }, 1400, el);
+        }
+      }
+
+      function explodeBomb() {
+        stopBombTimers();
+        state.inRound = false;
+        playBoom();
+
+        var loser = state.roundPlayers[state.currentIdx];
+        if (loser) loser.lives = Math.max(0, loser.lives - 1);
+
+        var gameEl = document.getElementById("screen-game");
+        gameEl.classList.remove("shake");
+        void gameEl.offsetWidth;
+        gameEl.classList.add("shake");
+
+        var ov = document.getElementById("boom-overlay");
+        var lbl = document.getElementById("boom-label");
+        lbl.textContent = "💥 BUMM! " + (loser ? loser.avatar + " " + loser.name : "") + " verliert 1 Leben!";
+        ov.classList.remove("show");
+        void ov.offsetWidth;
+        ov.classList.add("show");
+
+        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 42);
+        renderGameUI();
+
+        setTimeout(function () {
+          ov.classList.remove("show");
+          var alive = state.roundPlayers.filter(function (p) { return p.lives > 0; });
+          if (alive.length <= 1) {
+            showWinner(alive[0] || loser);
+          } else {
+            state.currentIdx = nextAliveIndex(state.currentIdx, state.dir);
+            state.inRound = true;
+            startBombFuse();
+            drawCard();
+          }
+        }, 1650);
+      }
+
+      function showWinner(winner) {
+        playWin();
+        document.getElementById("winner-avatar-text").textContent = winner ? winner.avatar : "🏆";
+        document.getElementById("winner-name-text").textContent = winner ? winner.name : "Sieger";
+        showScreen("screen-win");
+        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 36, ["🏆","🎉","✨","⭐","🎊","🥂"]);
+      }
+
+      function renderRoster(elId) {
+        var el = document.getElementById(elId);
+        if (!el) return;
+        el.innerHTML = "";
+        state.roundPlayers.forEach(function (p, i) {
+          var chip = document.createElement("div");
+          chip.className = "p-chip" + (i === state.currentIdx ? " active" : "") + (p.lives <= 0 ? " out" : "");
+          var hearts = "";
+          for (var h = 0; h < p.lives; h++) hearts += "❤️";
+          var badgeHtml = p.isChild ? ('<span class="age-badge">' + p.age + ' J.</span>') : '';
+          chip.innerHTML = '<span class="p-av">' + p.avatar + '</span><span>' + p.name + '</span>' + badgeHtml + '<span class="p-hearts">' + hearts + '</span>';
+          el.appendChild(chip);
+        });
+      }
+
+      function renderQuizArea(elId) {
+        var el = document.getElementById(elId);
+        if (!el) return;
+        el.innerHTML = "";
+        if (isCurrentPantomime()) {
+          var oneBtn = document.createElement("button");
+          oneBtn.type = "button";
+          oneBtn.className = state.mimeRevealed ? "btn-mime-pause is-paused" : "btn-mime-flip";
+          oneBtn.setAttribute("data-action", "toggle-mime");
+          if (state.mimeRevealed) {
+            oneBtn.textContent = "🙈 Verdecken & ▶️ Play";
+          } else {
+            oneBtn.textContent = state.bombPaused ? "👁️ Karte umdrehen" : "👁️ Nochmal ansehen";
+          }
+          el.appendChild(oneBtn);
+          return;
+        }
+        if (!state.currentCard || !state.currentCard.answer) return;
+        if (state.revealQuiz) {
+          var box = document.createElement("div");
+          box.className = "quiz-answer-box";
+          box.textContent = "💡 " + state.currentCard.answer;
+          el.appendChild(box);
+        } else {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-quiz-reveal";
+          btn.setAttribute("data-action", "reveal-quiz");
+          btn.textContent = "💡 Lösung zeigen";
+          el.appendChild(btn);
+        }
+      }
+
+      function renderGameUI() {
+        renderRoster("roster-top");
+        renderRoster("roster-bottom");
+
+        var active = state.roundPlayers[state.currentIdx];
+        var card = state.currentCard || { cat: "Party", text: "Bereit?" };
+
+        ["top", "bottom"].forEach(function (side) {
+          var pn = document.getElementById("player-name-" + side);
+          var c = document.getElementById("cat-" + side);
+          var t = document.getElementById("turn-" + side);
+          var x = document.getElementById("text-" + side);
+          if (pn && active) pn.textContent = active.name;
+          if (c) c.textContent = card.cat;
+          if (t && active) t.textContent = "Dran: " + active.avatar + " " + active.name;
+          if (x) {
+            if (isCurrentPantomime() && !state.mimeRevealed) {
+              x.textContent = "🎭 Geheime Pantomime für " + (active ? active.name : "dich") + "! Alle anderen wegschauen…";
+            } else {
+              x.textContent = card.text;
+            }
+          }
+          renderQuizArea("quiz-" + side);
+        });
+
+        var coreEl = document.getElementById("bomb-core");
+        if (coreEl) coreEl.classList.toggle("paused", !!state.bombPaused);
+      }
+
+      /* ================= AVATAR MODAL ================= */
+      function openAvatarModal(idx) {
+        state.editingAvatarIdx = idx;
+        var grid = document.getElementById("avatar-grid");
+        grid.innerHTML = "";
+        AVATARS.forEach(function (av) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "av-option" + (state.players[idx].avatar === av ? " selected" : "");
+          b.textContent = av;
+          b.setAttribute("data-action", "pick-avatar");
+          b.setAttribute("data-av", av);
+          grid.appendChild(b);
+        });
+        document.getElementById("avatar-modal").classList.add("show");
+      }
+
+      /* ================= EVENT DELEGATION ================= */
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        var act = btn.getAttribute("data-action");
+
+        if (act === "toggle-sound") {
+          soundOn = !soundOn;
+          document.querySelectorAll(".btn-sound-toggle").forEach(function (b) {
+            b.textContent = b.classList.contains("hub-btn") ? (soundOn ? "🔊" : "🔇") : (soundOn ? "🔊 Ton" : "🔇 Stumm");
+          });
+          if (soundOn) playTone(580, 0.08, "triangle", 0.12);
+        } else if (act === "toggle-fs") {
+          try {
+            if (!document.fullscreenElement) {
+              var req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+              if (req) req.call(document.documentElement);
+            } else {
+              var ex = document.exitFullscreen || document.webkitExitFullscreen;
+              if (ex) ex.call(document);
+            }
+          } catch (err) {}
+        } else if (act === "set-mode") {
+          state.mode = btn.getAttribute("data-mode");
+          if (state.mode === "adult" && hasActiveKids()) state.mode = "kids";
+          safeSet("pb_mode", state.mode);
+          ensureActiveCats(state.mode);
+          applyDeviceAndMode();
+          if (state.inRound) { refillBag(); drawCard(); }
+        } else if (act === "set-device") {
+          state.device = btn.getAttribute("data-device");
+          safeSet("pb_device", state.device);
+          applyDeviceAndMode();
+        } else if (act === "goto-intro") {
+          stopBombTimers();
+          state.inRound = false;
+          document.getElementById("menu-modal").classList.remove("show");
+          showScreen("screen-intro");
+        } else if (act === "goto-setup" || act === "open-setup") {
+          stopBombTimers();
+          state.inRound = false;
+          document.getElementById("menu-modal").classList.remove("show");
+          renderSetupPlayers();
+          applyDeviceAndMode();
+          showScreen("screen-setup");
+        } else if (act === "set-pcount") {
+          state.pCount = Number(btn.getAttribute("data-count")) || 4;
+          safeSet("pb_pcount", state.pCount);
+          enforceFamilyIfKids();
+          applyDeviceAndMode();
+          renderSetupPlayers();
+        } else if (act === "set-lives") {
+          state.lives = Number(btn.getAttribute("data-lives")) || 3;
+          safeSet("pb_lives", state.lives);
+          renderSetupPlayers();
+        } else if (act === "toggle-cat") {
+          var cat = btn.getAttribute("data-cat");
+          var list = state.activeCats[state.mode];
+          var idx = list.indexOf(cat);
+          if (idx !== -1) {
+            if (list.length > 1) list.splice(idx, 1);
+          } else {
+            list.push(cat);
+          }
+          safeSet("pb_cats_" + state.mode, list);
+          applyDeviceAndMode();
+          if (state.inRound) refillBag();
+        } else if (act === "cats-all") {
+          state.activeCats[state.mode] = getCategories(state.mode).map(function (c) { return c.name; });
+          safeSet("pb_cats_" + state.mode, state.activeCats[state.mode]);
+          applyDeviceAndMode();
+          if (state.inRound) refillBag();
+        } else if (act === "cats-funny") {
+          var allCats = getCategories(state.mode).map(function (c) { return c.name; });
+          var funny = allCats.filter(function (n) {
+            return n.indexOf("Lustig") !== -1 || n.indexOf("Stadt") !== -1 || n.indexOf("Nenne 2") !== -1 || n.indexOf("Pantomime") !== -1;
+          });
+          state.activeCats[state.mode] = funny.length > 0 ? funny : [allCats[0]];
+          safeSet("pb_cats_" + state.mode, state.activeCats[state.mode]);
+          applyDeviceAndMode();
+          if (state.inRound) refillBag();
+        } else if (act === "open-avatar") {
+          openAvatarModal(Number(btn.getAttribute("data-pidx")) || 0);
+        } else if (act === "pick-avatar") {
+          state.players[state.editingAvatarIdx].avatar = btn.getAttribute("data-av");
+          safeSet("pb_players", state.players);
+          document.getElementById("avatar-modal").classList.remove("show");
+          renderSetupPlayers();
+        } else if (act === "close-avatar-modal") {
+          document.getElementById("avatar-modal").classList.remove("show");
+        } else if (act === "start-game") {
+          startGame();
+        } else if (act === "pass-bomb") {
+          passBomb();
+        } else if (act === "extra-tick") {
+          extraTick();
+        } else if (act === "swap-card") {
+          if (state.inRound) {
+            playTone(640, 0.08, "triangle", 0.13, 860);
+            drawCard();
+          }
+        } else if (act === "reveal-quiz") {
+          state.revealQuiz = true;
+          renderGameUI();
+        } else if (act === "toggle-mime") {
+          state.mimeRevealed = !state.mimeRevealed;
+          if (state.mimeRevealed) {
+            if (!state.bombPaused && state.inRound) {
+              stopBombTimers();
+              state.bombPaused = true;
+            }
+            playTone(620, 0.08, "triangle", 0.12);
+          } else if (state.inRound) {
+            state.bombPaused = false;
+            var rem = Math.max(5000, state.bombRemainingMs || 30000);
+            startBombFuse(rem);
+            playTone(540, 0.1, "triangle", 0.14, 780);
+          }
+          renderGameUI();
+        } else if (act === "open-menu") {
+          applyDeviceAndMode();
+          document.getElementById("menu-modal").classList.add("show");
+        } else if (act === "close-menu") {
+          document.getElementById("menu-modal").classList.remove("show");
+        }
+      });
+
+      /* ================= SUBTLE FIREWORKS CANVAS ================= */
+      function initFireworks() {
+        var canvas = document.getElementById("fw-canvas");
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext("2d");
+        var sparks = [];
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        var colors = ["#facc15","#fb923c","#ec4899","#38bdf8","#34d399","#c084fc"];
+        setInterval(function () {
+          var cx = Math.random() * canvas.width;
+          var cy = Math.random() * canvas.height * 0.55;
+          var col = colors[Math.floor(Math.random() * colors.length)];
+          for (var i = 0; i < 16; i++) {
+            var a = (Math.PI * 2 * i) / 16;
+            var sp = 1.2 + Math.random() * 2.4;
+            sparks.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, col: col });
+          }
+        }, 1600);
+
+        function loop() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (var i = sparks.length - 1; i >= 0; i--) {
+            var s = sparks[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.03;
+            s.life -= 0.018;
+            if (s.life <= 0) {
+              sparks.splice(i, 1);
+            } else {
+              ctx.globalAlpha = s.life;
+              ctx.fillStyle = s.col;
+              ctx.beginPath();
+              ctx.arc(s.x, s.y, 2.6, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(loop);
+        }
+        loop();
+      }
+
+      /* ================= INIT ================= */
+      applyDeviceAndMode();
+      renderSetupPlayers();
+      initFireworks();
+    })();
+  </script>
+</body>
+</html>
