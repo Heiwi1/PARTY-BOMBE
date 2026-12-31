@@ -41,6 +41,8 @@
       padding: 0;
       width: 100vw;
       height: 100dvh;
+      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       font-family: "Nunito", "Arial Rounded MT Bold", system-ui, -apple-system, sans-serif;
       color: #f8fafc;
@@ -54,7 +56,6 @@
       touch-action: manipulation;
     }
 
-    /* Dekorative Hintergrund-Ebene strikt ohne Klick-Blockade */
     #fw-canvas {
       position: fixed;
       inset: 0;
@@ -64,11 +65,11 @@
       z-index: 1;
     }
 
-    /* Inaktive Screens strikt ohne Klick-Blockade */
     .screen {
       position: fixed;
       inset: 0;
       width: 100%;
+      height: 100vh;
       height: 100dvh;
       display: none;
       flex-direction: column;
@@ -84,13 +85,7 @@
       pointer-events: auto;
     }
 
-    /* ================= INTRO ================= */
-    #screen-intro {
-      padding: 14px;
-      gap: 12px;
-      justify-content: center;
-    }
-
+    /* ================= TOP FLOATING BAR ================= */
     .top-float-bar {
       position: fixed;
       top: max(10px, env(safe-area-inset-top));
@@ -115,7 +110,7 @@
 
     .pill-mini {
       border: 2px solid rgba(255,255,255,0.45);
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       color: #f8fafc;
       border-radius: 999px;
       padding: 8px 14px;
@@ -132,18 +127,25 @@
       transform: scale(0.95);
     }
 
+    /* ================= INTRO ================= */
+    #screen-intro {
+      padding: 14px;
+      gap: 12px;
+      justify-content: center;
+    }
+
     .intro-card {
       width: min(94vw, 520px);
-      background: rgba(20, 15, 48, 0.9);
-      border: 3px solid rgba(250, 204, 21, 0.7);
+      background: rgba(20, 15, 48, 0.92);
+      border: 3px solid rgba(250, 204, 21, 0.72);
       border-radius: 28px;
-      padding: clamp(18px, 3vh, 28px) clamp(16px, 4vw, 28px);
+      padding: clamp(20px, 3.2vh, 30px) clamp(18px, 4vw, 28px);
       text-align: center;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(250, 204, 21, 0.12);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
       backdrop-filter: blur(10px);
     }
 
@@ -171,7 +173,7 @@
     }
 
     .intro-bomb {
-      font-size: clamp(3.6rem, 11vmin, 5.2rem);
+      font-size: clamp(3.8rem, 12vmin, 5.4rem);
       line-height: 1;
       animation: bombBob 1.6s ease-in-out infinite;
       filter: drop-shadow(0 10px 18px rgba(0,0,0,0.5));
@@ -179,12 +181,12 @@
 
     @keyframes bombBob {
       0%, 100% { transform: scale(1) rotate(-4deg); }
-      50% { transform: scale(1.1) rotate(5deg); }
+      50% { transform: scale(1.08) rotate(5deg); }
     }
 
     .intro-title {
       margin: 0;
-      font-size: clamp(2.1rem, 7vw, 3.1rem);
+      font-size: clamp(2.2rem, 7.2vw, 3.2rem);
       font-weight: 900;
       line-height: 1.05;
       background: linear-gradient(180deg, #fff7d6 0%, #facc15 55%, #fb923c 100%);
@@ -206,7 +208,7 @@
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
     }
 
     .toggle-btn {
@@ -214,14 +216,14 @@
       border: 2.5px solid rgba(255,255,255,0.28);
       background: rgba(15, 23, 42, 0.72);
       color: #e2e8f0;
-      padding: 11px 10px;
-      font-size: clamp(0.86rem, 2.2vmin, 1rem);
+      padding: 12px 10px;
+      font-size: clamp(0.9rem, 2.2vmin, 1.02rem);
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
     .toggle-btn:active {
@@ -255,7 +257,7 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #f59e0b 0%, #f97316 50%, #ec4899 100%);
       color: #ffffff;
-      font-size: clamp(1.2rem, 3.4vmin, 1.5rem);
+      font-size: clamp(1.22rem, 3.4vmin, 1.52rem);
       font-weight: 900;
       padding: 14px 20px;
       box-shadow: 0 8px 26px rgba(236, 72, 153, 0.42);
@@ -277,7 +279,7 @@
       width: min(96vw, 760px);
       margin: 68px auto 24px;
       background: rgba(20, 15, 48, 0.94);
-      border: 3px solid rgba(250, 204, 21, 0.6);
+      border: 3px solid rgba(250, 204, 21, 0.55);
       border-radius: 24px;
       padding: 16px;
       display: flex;
@@ -301,7 +303,7 @@
     }
 
     .setup-box {
-      background: rgba(15, 23, 42, 0.68);
+      background: rgba(15, 23, 42, 0.65);
       border: 1.5px solid rgba(255,255,255,0.16);
       border-radius: 16px;
       padding: 10px 12px;
@@ -330,7 +332,7 @@
     .chip-btn {
       border-radius: 12px;
       border: 2px solid rgba(255,255,255,0.22);
-      background: rgba(30, 41, 59, 0.88);
+      background: rgba(30, 41, 59, 0.85);
       color: #e2e8f0;
       padding: 7px 11px;
       font-size: 0.86rem;
@@ -373,7 +375,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(30, 41, 59, 0.88);
+      background: rgba(30, 41, 59, 0.85);
       border: 2px solid rgba(255,255,255,0.16);
       border-radius: 14px;
       padding: 6px 8px;
@@ -463,10 +465,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(8px, 1.2vh, 12px);
-      padding: clamp(8px, 1.2vh, 12px) clamp(10px, 1.8vw, 16px);
+      gap: 10px;
+      padding: 10px 12px;
       border-radius: 22px;
-      background: rgba(15, 12, 41, 0.66);
+      background: rgba(15, 12, 41, 0.65);
       border: 2px solid rgba(255, 255, 255, 0.14);
       overflow: hidden;
     }
@@ -479,19 +481,21 @@
       display: none !important;
     }
 
-    /* Kompakte einzeilige Spieler-Leiste */
+    /* Kompakte Spieler-Leiste (kleiner, auf einer Linie) */
     .roster-bar {
       display: flex;
       flex-wrap: nowrap;
-      overflow-x: auto;
       justify-content: center;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex: 0 0 auto;
-      padding: 2px 2px;
+      overflow-x: auto;
       scrollbar-width: none;
     }
-    .roster-bar::-webkit-scrollbar { display: none; }
+
+    .roster-bar::-webkit-scrollbar {
+      display: none;
+    }
 
     .p-chip {
       display: inline-flex;
@@ -500,10 +504,10 @@
       padding: 3px 9px;
       border-radius: 999px;
       background: rgba(30, 41, 59, 0.9);
-      border: 2px solid rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.22);
       color: #f1f5f9;
-      font-size: clamp(0.76rem, 1.8vmin, 0.92rem);
-      font-weight: 800;
+      font-size: clamp(0.76rem, 1.7vmin, 0.92rem);
+      font-weight: 900;
       white-space: nowrap;
       flex-shrink: 0;
       transition: transform 0.15s ease, border-color 0.15s ease;
@@ -515,17 +519,17 @@
     }
 
     .p-chip .p-hearts {
-      font-size: clamp(0.7rem, 1.5vmin, 0.84rem);
+      font-size: clamp(0.68rem, 1.4vmin, 0.82rem);
       letter-spacing: -1px;
     }
 
     .age-badge {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 900;
       padding: 1px 5px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.25);
-      border: 1px solid rgba(56, 189, 248, 0.7);
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.65);
       color: #bae6fd;
     }
 
@@ -542,119 +546,121 @@
       text-decoration: line-through;
     }
 
-    /* Aufgabenkarte: Großer Spielername + klare Aufgabe, ohne Kategorie-/Dran-Zeile */
+    /* Aufgabenkarte mit großem Spielernamen oben mittig */
     .task-card {
       flex: 1 1 0;
       min-height: 0;
       width: 100%;
       background: var(--card-bg);
       color: var(--ink);
-      border-radius: 22px;
-      border: 5px solid #facc15;
-      padding: clamp(14px, 2.4vh, 26px) clamp(18px, 3vw, 34px);
+      border-radius: 20px;
+      border: 4px solid #facc15;
+      padding: 12px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(12px, 2vh, 20px);
+      gap: 10px;
       text-align: center;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.38);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
       overflow-y: auto;
     }
 
-    .task-player-name {
+    .big-player-name {
       margin: 0;
-      font-size: clamp(2.4rem, 6.8vmin, 4.1rem);
+      font-size: clamp(2.1rem, 6.2vmin, 3.6rem);
       font-weight: 900;
       line-height: 1.05;
-      letter-spacing: 0.4px;
-      background: linear-gradient(135deg, #d97706 0%, #ea580c 55%, #db2777 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 2px 4px rgba(234, 88, 12, 0.18));
+      color: #ea580c;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 0 rgba(250, 204, 21, 0.35);
     }
 
     .task-text {
       margin: 0;
-      font-size: clamp(1.7rem, 4.6vmin, 2.85rem);
+      font-size: clamp(1.35rem, 3.9vmin, 2.25rem);
       font-weight: 900;
-      line-height: 1.22;
+      line-height: 1.24;
       color: #0f172a;
       max-width: 960px;
     }
 
     .quiz-answer-box {
       background: #dcfce7;
-      border: 3px solid #16a34a;
+      border: 2px solid #16a34a;
       color: #14532d;
       border-radius: 14px;
-      padding: 8px 18px;
-      font-size: clamp(1.15rem, 2.8vmin, 1.5rem);
+      padding: 6px 16px;
+      font-size: clamp(1rem, 2.5vmin, 1.3rem);
       font-weight: 900;
     }
 
     .btn-mime-flip {
-      border: 4px solid #f0abfc;
+      border: 3px solid #f0abfc;
       border-radius: 999px;
       background: linear-gradient(135deg, #9333ea 0%, #db2777 100%);
       color: #ffffff;
-      font-size: clamp(1.18rem, 2.9vmin, 1.6rem);
+      font-size: clamp(1.05rem, 2.8vmin, 1.38rem);
       font-weight: 900;
-      padding: clamp(12px, 1.8vh, 16px) clamp(24px, 3.6vw, 34px);
+      padding: 12px 26px;
+      margin-top: 6px;
       box-shadow: 0 6px 18px rgba(147, 51, 234, 0.45);
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .btn-mime-flip:active { transform: scale(0.96); }
+    .btn-mime-flip:active {
+      transform: scale(0.96);
+    }
 
     .btn-mime-pause {
-      border: 4px solid #fde047;
+      border: 3px solid #bbf7d0;
       border-radius: 999px;
       background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
-      border-color: #bbf7d0;
       color: #052e16;
-      font-size: clamp(1.18rem, 2.9vmin, 1.6rem);
+      font-size: clamp(1.05rem, 2.7vmin, 1.35rem);
       font-weight: 900;
-      padding: clamp(12px, 1.8vh, 16px) clamp(24px, 3.6vw, 34px);
+      padding: 11px 24px;
+      margin-top: 6px;
       box-shadow: 0 5px 16px rgba(16, 185, 129, 0.45);
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
 
-    .btn-mime-pause:active { transform: scale(0.96); }
+    .btn-mime-pause:active {
+      transform: scale(0.96);
+    }
 
     .btn-quiz-reveal {
-      border: 3px solid #0284c7;
+      border: 2.5px solid #0284c7;
       background: #e0f2fe;
       color: #0369a1;
       border-radius: 999px;
-      padding: clamp(9px, 1.4vh, 12px) clamp(20px, 3vw, 28px);
-      font-size: clamp(1.08rem, 2.6vmin, 1.38rem);
+      padding: 7px 18px;
+      font-size: clamp(0.92rem, 2.2vmin, 1.1rem);
       font-weight: 900;
     }
 
-    /* Große, klar getrennte Aktions-Buttons */
+    /* Aktionsbuttons mit großzügigem Abstand */
     .zone-actions {
       display: grid;
       grid-template-columns: 1fr 1.45fr 1fr;
-      gap: clamp(14px, 2.8vw, 28px);
-      padding: 4px clamp(6px, 1.4vw, 14px) 6px;
+      gap: 16px;
       flex: 0 0 auto;
+      padding: 2px 4px;
     }
 
     .btn-swap {
-      border: 3.5px solid #bae6fd;
-      border-radius: 20px;
+      border: 3px solid #bae6fd;
+      border-radius: 18px;
       background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
       color: #ffffff;
-      font-size: clamp(1.05rem, 2.6vmin, 1.4rem);
+      font-size: clamp(0.95rem, 2.4vmin, 1.25rem);
       font-weight: 900;
-      padding: clamp(13px, 2.1vh, 20px) clamp(10px, 1.6vw, 16px);
-      box-shadow: 0 6px 0 #3730a3, 0 10px 20px rgba(99, 102, 241, 0.35);
+      padding: clamp(12px, 2vh, 18px) 10px;
+      box-shadow: 0 5px 0 #3730a3, 0 8px 18px rgba(99, 102, 241, 0.35);
       display: inline-flex;
       flex-direction: column;
       align-items: center;
@@ -669,19 +675,19 @@
     }
 
     .btn-swap .swap-icon {
-      font-size: clamp(1.35rem, 3.2vmin, 1.85rem);
+      font-size: clamp(1.2rem, 3vmin, 1.6rem);
       line-height: 1;
     }
 
     .btn-pass {
-      border: 3.5px solid #fef08a;
-      border-radius: 20px;
+      border: 3px solid #fef08a;
+      border-radius: 18px;
       background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
       color: #052e16;
-      font-size: clamp(1.25rem, 3.3vmin, 1.85rem);
+      font-size: clamp(1.18rem, 3.2vmin, 1.62rem);
       font-weight: 900;
-      padding: clamp(13px, 2.1vh, 20px) clamp(14px, 2.2vw, 22px);
-      box-shadow: 0 6px 0 #15803d, 0 10px 20px rgba(16, 185, 129, 0.35);
+      padding: clamp(12px, 2vh, 18px) 16px;
+      box-shadow: 0 5px 0 #15803d, 0 8px 18px rgba(16, 185, 129, 0.35);
     }
 
     .btn-pass:active {
@@ -690,14 +696,14 @@
     }
 
     .btn-risk {
-      border: 3.5px solid #fdba74;
-      border-radius: 20px;
+      border: 3px solid #fdba74;
+      border-radius: 18px;
       background: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
       color: #ffffff;
-      font-size: clamp(1.05rem, 2.6vmin, 1.42rem);
+      font-size: clamp(1rem, 2.6vmin, 1.32rem);
       font-weight: 900;
-      padding: clamp(13px, 2.1vh, 20px) clamp(10px, 1.6vw, 16px);
-      box-shadow: 0 6px 0 #991b1b;
+      padding: clamp(12px, 2vh, 18px) 10px;
+      box-shadow: 0 5px 0 #991b1b;
     }
 
     .btn-risk:active {
@@ -705,15 +711,15 @@
       box-shadow: 0 2px 0 #991b1b;
     }
 
-    /* ================= CENTER HUB (ohne Joker-Buttons) ================= */
+    /* Mittlere Leiste */
     #center-hub {
       width: 100%;
       flex: 0 0 auto;
-      min-height: clamp(82px, 12.5vh, 114px);
+      min-height: clamp(78px, 12vh, 112px);
       background: linear-gradient(90deg, rgba(30,27,75,0.94), rgba(59,7,100,0.94), rgba(30,27,75,0.94));
       border: 3px solid rgba(250, 204, 21, 0.72);
       border-radius: 22px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -734,7 +740,7 @@
       background: rgba(15, 23, 42, 0.78);
       color: #f8fafc;
       border-radius: 14px;
-      padding: 10px 13px;
+      padding: 9px 13px;
       font-size: clamp(0.88rem, 2.2vmin, 1.05rem);
       font-weight: 900;
       display: inline-flex;
@@ -757,8 +763,8 @@
 
     .bomb-core {
       position: relative;
-      width: clamp(64px, 10vmin, 92px);
-      height: clamp(64px, 10vmin, 92px);
+      width: clamp(62px, 10vmin, 88px);
+      height: clamp(62px, 10vmin, 88px);
       border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #64748b 0%, #1e293b 48%, #020617 100%);
       border: 4px solid #facc15;
@@ -766,7 +772,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(2rem, 5.5vmin, 3rem);
+      font-size: clamp(1.9rem, 5.5vmin, 2.9rem);
       animation: bombPulse 0.85s ease-in-out infinite;
     }
 
@@ -780,7 +786,7 @@
       animation: none !important;
       border-color: #38bdf8 !important;
       box-shadow: 0 0 22px rgba(56, 189, 248, 0.75) !important;
-      opacity: 0.9;
+      opacity: 0.88;
     }
 
     @keyframes bombPulse {
@@ -798,33 +804,33 @@
       color: #fef08a;
     }
 
-    /* ================= TOAST HINWEIS ================= */
-    #toast-msg {
+    /* ================= TOAST ================= */
+    #toast-banner {
       position: fixed;
-      top: max(18px, env(safe-area-inset-top));
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%) translateY(-20px);
-      background: #0f172a;
+      transform: translate(-50%, -50%) scale(0.9);
+      background: rgba(15, 23, 42, 0.95);
+      border: 3px solid #facc15;
       color: #fef08a;
-      border: 2.5px solid #facc15;
       border-radius: 999px;
-      padding: 10px 20px;
-      font-size: 0.95rem;
+      padding: 12px 26px;
+      font-size: clamp(1.05rem, 2.8vmin, 1.4rem);
       font-weight: 900;
-      z-index: 120;
-      opacity: 0;
+      z-index: 98;
       pointer-events: none;
+      opacity: 0;
       transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
       text-align: center;
-      max-width: 92vw;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
-    }
-    #toast-msg.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
     }
 
-    /* ================= SCREEN SHAKE & EXPLOSION ================= */
+    #toast-banner.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* ================= SHAKE & EXPLOSION ================= */
     .shake {
       animation: hardShake 0.65s cubic-bezier(.36,.07,.19,.97) both;
     }
@@ -907,7 +913,7 @@
 
     /* ================= WIN SCREEN ================= */
     #screen-win {
-      background: radial-gradient(circle at center, rgba(88, 28, 135, 0.8) 0%, rgba(11, 9, 32, 0.94) 75%);
+      background: radial-gradient(circle at center, rgba(88, 28, 135, 0.78) 0%, rgba(11, 9, 32, 0.92) 75%);
       backdrop-filter: blur(4px);
     }
 
@@ -953,7 +959,6 @@
 
     .winner-trophy {
       font-size: clamp(2.1rem, 6vmin, 3.1rem);
-      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35));
     }
 
     .winner-text {
@@ -987,16 +992,15 @@
       justify-content: center;
       padding: 14px;
       z-index: 80;
-      pointer-events: none;
     }
 
     .modal-overlay.show {
       display: flex;
-      pointer-events: auto;
     }
 
     .modal-card {
       width: min(95vw, 620px);
+      max-height: 90vh;
       max-height: 90dvh;
       overflow-y: auto;
       background: #140f30;
@@ -1049,7 +1053,6 @@
 <body class="device-tablet">
 
   <canvas id="fw-canvas"></canvas>
-  <div id="toast-msg"></div>
 
   <!-- Floating Top Controls (Intro & Setup) -->
   <div id="global-top-bar" class="top-float-bar">
@@ -1067,7 +1070,7 @@
     <div class="intro-card">
       <div class="intro-badge-row">
         <span class="intro-pill">💣 2–6 Spieler</span>
-        <span class="intro-pill cyan" id="intro-count-pill">📚 1.000+ Aufgaben</span>
+        <span class="intro-pill cyan" id="intro-count-pill">📚 Wird geladen…</span>
       </div>
 
       <div class="intro-bomb">💣</div>
@@ -1150,7 +1153,7 @@
     <div class="game-zone top-180" id="zone-top">
       <div class="roster-bar" id="roster-top"></div>
       <div class="task-card" id="card-top">
-        <div class="task-player-name" id="player-name-top">Spieler</div>
+        <h2 class="big-player-name" id="name-top">Spieler</h2>
         <p class="task-text" id="text-top">Bereit?</p>
         <div id="quiz-top"></div>
       </div>
@@ -1188,7 +1191,7 @@
     <div class="game-zone bottom-0" id="zone-bottom">
       <div class="roster-bar" id="roster-bottom"></div>
       <div class="task-card" id="card-bottom">
-        <div class="task-player-name" id="player-name-bottom">Spieler</div>
+        <h2 class="big-player-name" id="name-bottom">Spieler</h2>
         <p class="task-text" id="text-bottom">Bereit?</p>
         <div id="quiz-bottom"></div>
       </div>
@@ -1222,6 +1225,9 @@
     </div>
   </section>
 
+  <!-- Toast Banner -->
+  <div id="toast-banner">🎭 10 Sek. Vorführzeit!</div>
+
   <!-- Explosion Overlay -->
   <div id="boom-overlay">
     <div class="shockwave" id="shockwave"></div>
@@ -1239,8 +1245,8 @@
       <div class="setup-box">
         <div class="setup-label"><span>Modus &amp; Ansicht wechseln</span></div>
         <div class="toggle-group">
-          <button type="button" class="toggle-btn mode-kids" data-action="set-mode" data-mode="kids">👨‍👩‍👧‍👦 Kinder &amp; Familie</button>
-          <button type="button" class="toggle-btn mode-adult" data-action="set-mode" data-mode="adult">🥂 Erwachsene (18+)</button>
+          <button type="button" class="toggle-btn mode-kids" data-action="set-mode" data-mode="kids">👨‍👩‍👧‍👦 Familie</button>
+          <button type="button" class="toggle-btn mode-adult" data-action="set-mode" data-mode="adult">🥂 Erwachsene 18+</button>
         </div>
         <div class="toggle-group">
           <button type="button" class="toggle-btn dev-btn" data-action="set-device" data-device="tablet">📟 Tablet (180°/0°)</button>
@@ -1280,51 +1286,53 @@
     (function () {
       "use strict";
 
-      /* ================= SAFE STORAGE ================= */
-      const memStore = {};
+      /* ================= SAFE STORAGE (CLEAN v2 KEYS) ================= */
+      var memStore = {};
       function safeGet(key, fallback) {
         try {
-          const v = localStorage.getItem(key);
-          return v !== null ? JSON.parse(v) : fallback;
-        } catch (e) {
-          return memStore[key] !== undefined ? memStore[key] : fallback;
-        }
+          var v = window.localStorage ? window.localStorage.getItem(key) : null;
+          if (v !== null && v !== undefined) {
+            var parsed = JSON.parse(v);
+            if (parsed !== null && parsed !== undefined) return parsed;
+          }
+        } catch (e) {}
+        return memStore[key] !== undefined ? memStore[key] : fallback;
       }
       function safeSet(key, val) {
         memStore[key] = val;
         try {
-          localStorage.setItem(key, JSON.stringify(val));
+          if (window.localStorage) window.localStorage.setItem(key, JSON.stringify(val));
         } catch (e) {}
       }
 
       /* ================= TOAST ================= */
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById("toast-msg");
+      var toastTimer = null;
+      function showToast(msg, ms) {
+        var el = document.getElementById("toast-banner");
         if (!el) return;
         el.textContent = msg;
         el.classList.add("show");
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           el.classList.remove("show");
-        }, 2800);
+        }, ms || 2200);
       }
 
       /* ================= AVATARS ================= */
-      const AVATARS = [
+      var AVATARS = [
         "🦊","🐼","🦁","🐸","🦄","🐯","🐨","🐻","🐵","🐧",
         "🦉","🦋","🐙","🐳","🚀","⭐","🔥","💎","🎉","🥂",
         "🍀","⚡","🎸","🎯"
       ];
 
       /* ================= SOUND (WEB AUDIO) ================= */
-      let soundOn = true;
-      let audioCtx = null;
+      var soundOn = true;
+      var audioCtx = null;
 
       function unlockAudio() {
         try {
           if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
+            var Ctx = window.AudioContext || window.webkitAudioContext;
             if (Ctx) audioCtx = new Ctx();
           }
           if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
@@ -1336,9 +1344,9 @@
         try {
           unlockAudio();
           if (!audioCtx) return;
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
           osc.type = type || "sine";
           osc.frequency.setValueAtTime(freq, now);
           if (slide) osc.frequency.exponentialRampToValueAtTime(slide, now + dur);
@@ -1372,20 +1380,22 @@
         });
       }
 
-      /* ================= TASK & QUESTION DATABASE ================= */
-      const LETTERS = ["A","B","D","E","F","G","H","K","L","M","N","P","R","S","T","W"];
+      /* ================= TASK DATABASE ================= */
+      var LETTERS = ["A","B","D","E","F","G","H","K","L","M","N","P","R","S","T","W"];
 
       function buildKidsTasks() {
         var list = [];
         var slfCats = [
-          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Stadt mit {L}!" },
-          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Land mit {L}!" },
-          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Fluss oder Meer mit {L}!" },
-          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Vorname mit {L}!" },
-          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Gegenstand mit {L}!" },
-          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Tier mit {L}!" },
-          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Essen mit {L}!" },
-          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Beruf mit {L}!" }
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Stadt mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Land mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Fluss oder Meer mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Vorname mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Ding / Gegenstand mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Tier mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Essen oder Trinken mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Beruf mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Kleidungsstück mit dem Buchstaben {L}!" },
+          { cat: "🏙️ Stadt, Land, Fluss", tpl: "Hobby oder Sportart mit dem Buchstaben {L}!" }
         ];
         LETTERS.forEach(function (L) {
           slfCats.forEach(function (c) {
@@ -1399,14 +1409,21 @@
           "Märchenfiguren","Superhelden","Musikinstrumente","Dinge im Wald","Dinge am Strand",
           "Planeten","Länder in Europa","Hauptstädte","Gemüsesorten","Käsesorten",
           "Getränke ohne Alkohol","Dinge auf dem Spielplatz","Brettspiele","Tiere im Meer",
-          "Vögel","Insekten","Farben","Dinge im Auto","Dinge auf einer Party","Blumen",
-          "Bäume","Körperteile","Dinge im Schlafzimmer","Werkzeuge","Spielzeuge",
-          "Pizza-Beläge","Eissorten","Kuchensorten","Dinge zum Malen","Tiere auf dem Bauernhof",
-          "Dinge im Rucksack","Filmfiguren","Dinge mit Rädern","Dinge die leuchten",
-          "Dinge die kalt sind","Dinge die weich sind","Dinge die rund sind","Dinge die fliegen"
+          "Vögel","Insekten","Farben","Dinge im Auto","Blumen","Bäume",
+          "Körperteile","Dinge im Schlafzimmer","Werkzeuge","Spielzeuge","Pizza-Beläge",
+          "Eissorten","Kuchensorten","Dinge zum Malen","Tiere auf dem Bauernhof","Dinge im Rucksack",
+          "Filmfiguren","Dinge in einer Tasche","Dinge mit Rädern","Dinge die leuchten","Dinge die kalt sind",
+          "Dinge die weich sind","Dinge die rund sind","Dinge die fliegen","Dinge im Zoo","Sachen zum Anziehen",
+          "Sachen für den Regen","Sachen für den Urlaub","Sachen im Kühlschrank","Dinge aus Holz","Dinge aus Metall",
+          "Dinge aus Glas","Dinge mit Knöpfen","Dinge die man essen kann","Namen mit M","Namen mit A",
+          "Namen mit S","Namen mit L","Städte in Deutschland","Dinge im Wohnzimmer","Tiere mit 4 Beinen",
+          "Tiere ohne Beine","Tiere mit Flügeln","Dinge die laut sind","Dinge die leise sind","Dinge in der Schule",
+          "Fächer in der Schule","Jahreszeiten-Sachen","Sachen im Garten","Sachen beim Camping","Sachen auf einem Fest",
+          "Geschenkideen","Sachen zum Basteln","Dinge mit Strom","Dinge die schwimmen","Dinge im Weltraum"
         ];
         twoTopics.forEach(function (t) {
           list.push({ cat: "⚡ Nenne 2…", text: "Nenne 2 " + t + "!" });
+          list.push({ cat: "⚡ Nenne 2…", text: "Schnell! 2 " + t + " aufzählen!" });
         });
 
         var funKids = [
@@ -1418,36 +1435,42 @@
           "Mach ein Robotergeräusch!",
           "Tu so, als würdest du eine Zitrone essen!",
           "Mach ein Raketen-Geräusch beim Start!",
-          "Lache 2 Sekunden wie ein Bösewicht!",
+          "Lache 2 Sekunden lang wie ein Bösewicht!",
           "Buchstabiere deinen Vornamen rückwärts!",
           "Nenne deinen Lieblingsfilm!",
           "Nenne dein absolutes Lieblingsessen!",
           "Welches Tier wärst du gern für einen Tag?",
           "Erfinde sofort ein neues Fantasie-Wort!",
-          "Sag 'Fischers Fritz' ganz schnell!",
+          "Sag 'Fischers Fritz' so schnell du kannst!",
           "Zeige mit den Händen, wie groß ein Elefant ist!",
-          "Mach ein lustiges Frosch-Geräusch!",
-          "Summ deinen Lieblingssong!",
+          "Klopfe einen Rhythmus auf den Tisch!",
           "Steh kurz wie ein Flamingo auf einem Bein!",
-          "Klopfe einen Rhythmus auf den Tisch!"
+          "Mach ein lautes Löwen-Brüllen!",
+          "Summ deinen Lieblingssong!",
+          "Winke wie ein Roboter!",
+          "Mach eine Verbeugung wie im Theater!",
+          "Strecke dich ganz hoch zur Decke!",
+          "Dreh dich einmal langsam im Kreis!"
         ];
         funKids.forEach(function (t) {
           list.push({ cat: "😄 Lustig & Action", text: t });
         });
 
-        var rhymes = ["Baum","Katze","Stern","Ball","Haus","Nacht","Maus","Hund","Sonne","Tisch","Buch","Fisch","Hand","Brot","Licht","Zeit","Schnee","Wind","Gold","Herz"];
+        var rhymes = ["Baum","Katze","Stern","Ball","Haus","Nacht","Maus","Hund","Sonne","Tisch","Buch","Fisch","Hand","Brot","Licht","Zeit","Schnee","Wind","Gold","Herz","Kopf","Wald","Berg","See","Tag","Lied"];
         rhymes.forEach(function (w) {
-          list.push({ cat: "😄 Lustig & Action", text: "Reimwort auf „" + w + "“!" });
+          list.push({ cat: "😄 Lustig & Action", text: "Finde ein Reimwort auf „" + w + "“!" });
         });
 
-        var kidsMime = [
+        var kidsMimes = [
           "Zähne putzen","Haare kämmen","Eis schlecken","Banane schälen",
           "Spaghetti essen","Fahrrad fahren","Schwimmen","Fußball schießen",
           "Gitarre spielen","Trommeln","Seil springen","Geschenk auspacken",
           "Frosch hüpft","Pinguin watschelt","Elefant mit Rüssel","Affe kratzt sich",
-          "Hase hoppelt","Känguru springt","Vogel fliegt","Katze putzt sich"
+          "Hase hoppelt","Känguru springt","Vogel fliegt","Katze putzt sich",
+          "Suppe löffeln","Ball werfen","Schneemann bauen","Drachen steigen lassen",
+          "Kuchen backen","Schlafen gehen","Aufwachen & gähnen","Regenschirm halten"
         ];
-        kidsMime.forEach(function (m) {
+        kidsMimes.forEach(function (m) {
           list.push({ cat: "🎭 Pantomime", text: m });
         });
 
@@ -1464,79 +1487,140 @@
         }
 
         add("😄 Lustig & Alltäglich", [
-          "Welches Superhelden-Talent wäre im Alltag am praktischsten?",
-          "Welcher Snack wird niemals geteilt?",
-          "Was war dein bisher lustigster Fehlkauf?",
-          "Welches Lied kannst du auswendig mitsingen?",
-          "Welches Essen geht eine ganze Woche lang?",
-          "Was ist dein bester Trick gegen schlechte Laune?",
-          "Welche App nutzt du peinlich oft?",
-          "Wie trinkst du deinen Kaffee oder Tee?",
-          "Bist du eher Frühaufsteher oder Nachteule?",
-          "Was ist deine lustigste Panne in der Küche?",
-          "Welcher Song macht sofort gute Laune?"
+          "Was ist dein bester Notfall-Snack?",
+          "Welche App öffnest du am häufigsten?",
+          "Bist du eher Morgenmuffel oder Frühaufsteher?",
+          "Was war dein bester Spontankauf?",
+          "Welcher Geruch erinnert dich an Urlaub?",
+          "Was darf im Kühlschrank nie fehlen?",
+          "Pizza: dünner oder dicker Boden?",
+          "Lieber Kino oder Sofa-Abend?",
+          "Welcher Song macht sofort gute Laune?",
+          "Was vergisst du beim Einkaufen am häufigsten?",
+          "Wie oft drückst du morgens auf Snooze?",
+          "Welches Brettspiel macht am meisten Spaß?",
+          "Kaffee, Tee oder gar nichts am Morgen?",
+          "Welches Fach in der Schule fandest du am schlimmsten?",
+          "Was war dein peinlichster Klingelton früher?",
+          "Welchen Film kannst du immer wieder schauen?",
+          "Lieber Berge, Meer oder Städtetrip?",
+          "Welche Hausarbeit schiebst du am längsten auf?",
+          "Was ist dein geheimes Koch-Rezept?",
+          "Welches Tier passt am besten zu dir?",
+          "Was war dein lustigster Versprecher?",
+          "Welches Eis geht einfach immer?",
+          "Lieber Sommerhitze oder Schneegestöber?",
+          "Was ist dein größtes Talent im Haushalt?",
+          "Welches Urlaubsland steht ganz oben auf deiner Liste?",
+          "Bist du eher Planer oder Chaot?",
+          "Was machst du im Stau, um nicht durchzudrehen?",
+          "Welches Wort benutzt du viel zu oft?",
+          "Lieber Hörbuch, Podcast oder echtes Buch?",
+          "Welcher Promi wäre ein cooler Nachbar?",
+          "Was würdest du als Erstes im Lotto kaufen?",
+          "Was bringt dich fast immer zum Lachen?",
+          "Welche Süßigkeit teilst du nur ungern?",
+          "Was ist dein liebstes Frühstück?",
+          "Lieber Camping oder 5-Sterne-Hotel?"
         ]);
 
         add("🔥 Heikle Wahrheit", [
           "Was war deine letzte Notlüge?",
-          "Wen aus der Runde nimmst du mit auf eine einsame Insel?",
-          "Was ist dein größtes Guilty Pleasure?",
           "Hast du schon mal ein Geschenk weiterverschenkt?",
-          "Was ist deine schlimmste Angewohnheit?",
+          "Welchen Namen vergisst du immer wieder?",
+          "Hast du schon mal heimlich im Spiel geschummelt?",
+          "Was war dein schlimmster Fehlkauf?",
+          "Wann hast du zuletzt komplett verschlafen?",
+          "Hast du schon mal eine Nachricht im falschen Chat geschickt?",
+          "Worauf bist du heimlich ein bisschen neidisch?",
+          "Hast du schon mal so getan, als wärst du am Telefon?",
+          "Was war dein peinlichster Moment bei einem Date?",
+          "Hast du schon mal etwas kaputt gemacht und geschwiegen?",
           "Welche Ausrede nutzt du am liebsten zum Absagen?",
-          "Hast du schon mal beim Spiel geschummelt?",
-          "Was war das Dümmste, wofür du Geld ausgegeben hast?",
-          "Hast du schon mal einen Anruf absichtlich weggedrückt?"
+          "Was war deine peinlichste Google-Suche?",
+          "Hast du schon mal bei einer Serie allein weitergeschaut?",
+          "Welchen Vorsatz hast du am schnellsten gebrochen?",
+          "Wann hast du zuletzt an unpassender Stelle gelacht?",
+          "Hast du schon mal einen Anruf absichtlich weggedrückt?",
+          "Was ist dein größtes Guilty Pleasure?",
+          "Wer in der Runde kann am schlechtesten Geheimnisse halten?",
+          "Was war das Peinlichste, das du je angezogen hast?"
         ]);
 
         add("🍻 Ich hab noch nie…", [
-          "Ich hab noch nie unter der Dusche ein Konzert gegeben.",
-          "Ich hab noch nie eine Nachricht direkt nach dem Senden bereut.",
-          "Ich hab noch nie vergessen, wo mein Auto steht.",
-          "Ich hab noch nie im Pyjama den Müll rausgebracht.",
-          "Ich hab noch nie jemandem gewinkt, der nicht mich meinte.",
-          "Ich hab noch nie das Handy in der Wohnung ewig gesucht.",
-          "Ich hab noch nie im Kino das Popcorn vor dem Film aufgegessen.",
-          "Ich hab noch nie versucht, eine 'Drücken'-Tür zu ziehen.",
-          "Ich hab noch nie meine Brille gesucht, während sie auf dem Kopf saß."
+          "Ich hab noch nie ein Handy fallen lassen und sofort gebetet.",
+          "Ich hab noch nie einen Namen direkt nach dem Vorstellen vergessen.",
+          "Ich hab noch nie aus Versehen einer falschen Person gewinkt.",
+          "Ich hab noch nie nach dem Einkaufen die Hälfte vergessen.",
+          "Ich hab noch nie meine Brille gesucht, während ich sie aufhatte.",
+          "Ich hab noch nie an einer Tür gezogen, auf der 'Drücken' stand.",
+          "Ich hab noch nie einen ganzen Sonntag im Schlafanzug verbracht.",
+          "Ich hab noch nie eine Pflanze aus Versehen vertrocknen lassen.",
+          "Ich hab noch nie einen Song völlig falsch laut mitgesungen.",
+          "Ich hab noch nie einen Termin komplett verpennt.",
+          "Ich hab noch nie eine SMS abgeschickt und es sofort bereut.",
+          "Ich hab noch nie im Kino vor dem Film alles aufgegessen.",
+          "Ich hab noch nie beim Kochen etwas anbrennen lassen.",
+          "Ich hab noch nie eine Ausrede erfunden, um zu Hause zu bleiben.",
+          "Ich hab noch nie mein Auto auf dem Parkplatz nicht mehr gefunden.",
+          "Ich hab noch nie bei einem Witz gelacht, den ich nicht kapiert habe.",
+          "Ich hab noch nie laut mit mir selbst geredet.",
+          "Ich hab noch nie zwei verschiedene Socken angezogen.",
+          "Ich hab noch nie vergessen, die Waschmaschine auszuräumen.",
+          "Ich hab noch nie aus der Packung gegessen, weil ich zu faul für einen Teller war."
         ]);
 
         add("⚖️ Entweder / Oder", [
-          "Nie wieder Schokolade oder nie wieder Pizza?",
-          "Immer zu früh oder immer zu spät?",
-          "Gedanken lesen oder unsichtbar sein?",
-          "Ein Jahr ohne Handy oder ohne Urlaub?",
-          "Immer Sommer oder immer Winter?",
-          "Fliegen können oder unter Wasser atmen?",
-          "Berge oder Meer?",
-          "Nie wieder Kaffee oder nie wieder Alkohol?",
-          "Pizza oder Burger?",
-          "Kaffee oder Tee?",
-          "Hund oder Katze?",
-          "Sekt oder Cocktail?"
+          "Pizza oder Burger?","Kaffee oder Tee?","Berge oder Strand?","Sommer oder Winter?",
+          "Frühaufsteher oder Nachteule?","Hund oder Katze?","Kino oder Netflix?","Süß oder salzig?",
+          "Buch oder Hörbuch?","Auto oder Zug?","Restaurant oder selber kochen?","Bier oder Wein?",
+          "Sekt oder Cocktail?","Stadt oder Land?","Zeit reisen oder Gedanken lesen?",
+          "Unsichtbar sein oder fliegen können?","Ein Jahr ohne Handy oder ohne Urlaub?",
+          "Immer zu früh oder immer zu spät?","Camping oder Wellness-Hotel?","E-Mail oder anrufen?",
+          "Bargeld oder Karte?","Pasta oder Sushi?","Schokolade oder Chips?","Podcast oder Musik?",
+          "Bad oder Dusche?","Konzert oder Comedy-Show?"
         ]);
 
         add("👉 Wer aus der Runde…?", [
-          "Wer schreit beim Horrorfilm am lautesten?",
-          "Wer verliert am ehesten seinen Schlüssel?",
-          "Wer ist am häufigsten zu spät?",
-          "Wer überlebt auf einer einsamen Insel?",
-          "Wer kann am besten kochen?",
-          "Wer schläft heute als Erstes ein?",
-          "Wer erzählt die besten Geschichten?",
-          "Wer vergisst am ehesten zurückzuschreiben?",
-          "Wer hat heute die beste Partylaune?"
+          "Wer verliert am ehesten seinen Schlüssel?","Wer ist am häufigsten zu spät?",
+          "Wer lacht am lautesten?","Wer schläft heute als Erstes ein?",
+          "Wer kann am besten kochen?","Wer hat immer die besten Ausreden?",
+          "Wer vergisst am schnellsten Namen?","Wer macht am meisten Fotos?",
+          "Wer gewinnt am ehesten im Lotto?","Wer verläuft sich sogar mit Navi?",
+          "Wer kennt die meisten Songtexte?","Wer schaut die meisten Serien?",
+          "Wer hat das ordentlichste Zuhause?","Wer ist der größte Morgenmuffel?",
+          "Wer gibt am meisten Geld für Essen aus?","Wer ist auf Partys als Letztes wach?",
+          "Wer würde auf einer Insel überleben?","Wer erzählt die besten Geschichten?",
+          "Wer weint am schnellsten bei Filmen?","Wer tanzt zuerst auf der Tanzfläche?"
         ]);
 
-        add("🎉 Party", [
-          "Was ist dein liebster Party-Drink?",
-          "Was ist dein bestes Hausmittel gegen einen Kater?",
-          "Welcher Song bringt dich sofort auf die Tanzfläche?",
-          "Was ist dein Lieblings-Mitternachtssnack?",
-          "Lieber gemütliche Hausparty oder großer Club?"
+        add("❤️ Liebe, Flirt & Ex", [
+          "Was ist dein bestes Zeichen für gute Chemie?",
+          "Was ist beim ersten Date ein absolutes No-Go?",
+          "Lieber schickes Restaurant oder Spaziergang?",
+          "Was ist das Süßeste, das man dir schreiben kann?",
+          "Glaubst du an Liebe auf den ersten Blick?",
+          "Was war dein bisher schönstes Kompliment?",
+          "Welcher Flirt-Spruch geht gar nicht?",
+          "Was ist dir wichtiger: Humor oder Verlässlichkeit?",
+          "Was macht ein perfektes Wochenende zu zweit aus?",
+          "Lieber Blumen oder gemeinsame Zeit?"
         ]);
 
-        add("🧠 Quiz", [
+        add("🎉 Party, Alkohol & Absturz", [
+          "Welcher Drink darf auf keiner Party fehlen?",
+          "Was ist dein bester Kater-Tipp?",
+          "Lieber Hausparty oder Club?",
+          "Welcher Song bringt alle auf die Tanzfläche?",
+          "Was ist dein liebster Mitternachtssnack?",
+          "Welches Getränk bestellst du nie wieder?",
+          "Was ist dein bester Trinkspruch?",
+          "Bist du eher DJ, Tänzer oder Quatschkopf?",
+          "Lieber Longdrink, Cocktail oder Bier?",
+          "Welcher Snack ist auf Partys sofort leer?"
+        ]);
+
+        add("🧠 Erwachsenen-Quiz", [
           { q: "Wie viele Bundesländer hat Deutschland?", a: "16 Bundesländer." },
           { q: "Wie heißt die Hauptstadt von Australien?", a: "Canberra." },
           { q: "Welches Tier ist das schnellste an Land?", a: "Der Gepard." },
@@ -1545,76 +1629,210 @@
           { q: "Wie viele Tage hat ein Schaltjahr?", a: "366 Tage." },
           { q: "Welches Element hat das Symbol 'O'?", a: "Sauerstoff (Oxygen)." },
           { q: "Wie heißt der höchste Berg der Welt?", a: "Mount Everest." },
-          { q: "In welchem Land liegt Prag?", a: "Tschechien." },
-          { q: "Wie viele Knochen hat ein Erwachsener?", a: "206 Knochen." },
-          { q: "Wie heißt die Hauptstadt von Kanada?", a: "Ottawa." },
-          { q: "Welches Edelmetall hat das Symbol 'Au'?", a: "Gold." }
+          { q: "Wie viele Zähne hat ein Erwachsener normalerweise?", a: "32 Zähne." },
+          { q: "Aus welchem Land kommt Sushi?", a: "Japan." },
+          { q: "Wie heißt die Hauptstadt von Spanien?", a: "Madrid." },
+          { q: "Wie viele Herzen hat ein Oktopus?", a: "Drei Herzen." },
+          { q: "Was ist die Hauptstadt von Kanada?", a: "Ottawa." },
+          { q: "In welchem Jahr fiel die Berliner Mauer?", a: "1989 (9. November)." },
+          { q: "Welche Farbe hat das Blut eines Oktopus?", a: "Blau." }
+        ]);
+
+        add("💬 Beichte & Geständnis", [
+          "Was war dein faulster Moment diese Woche?",
+          "Welches Kleidungsstück hängst du nie zurück in den Schrank?",
+          "Hast du schon mal ein Rezept völlig ruiniert?",
+          "Welche Serie schaust du heimlich weiter?",
+          "Was liegt bei dir schon zu lange unerledigt herum?",
+          "Welchen guten Vorsatz hast du längst aufgegeben?",
+          "Wann hast du zuletzt eine Anleitung ignoriert?",
+          "Was ist deine größte kleine Schwäche?"
         ]);
 
         add("🎭 Pantomime", [
-          "Zwiebel schneiden",
-          "Marmeladenglas aufdrehen",
-          "Weinflasche entkorken",
-          "Sektkorken knallen lassen",
-          "Übervollen Koffer zudrücken",
-          "Mücke im Schlafzimmer jagen",
-          "Rückwärts einparken",
-          "Auf Glatteis balancieren",
-          "Barfuß auf Legostein treten",
-          "Kopfhörerkabel entwirren"
+          "Zwiebel schneiden (mit tränenden Augen)","Festsitzendes Marmeladenglas aufdrehen",
+          "Weinflasche mit Korkenzieher öffnen","Sektkorken knallen lassen",
+          "Übervollen Koffer zudrücken","Mücke im Schlafzimmer jagen",
+          "Rückwärts einparken","Selfie mit der ganzen Gruppe machen",
+          "Auf Glatteis balancieren","Barfuß auf einen Legostein treten",
+          "Kopfhörerkabel entwirren","Zu heiße Suppe pusten und löffeln",
+          "Krawatte binden vor dem Spiegel","Cocktail kräftig im Shaker mixen",
+          "Zelt aufbauen und Heringe einschlagen","Staubsaugen unterm Sofa",
+          "Wäsche aufhängen bei Wind","Pizzabäcker beim Teig drehen",
+          "Im Kino leise eine Chipstüte öffnen","Früh morgens den Wecker abschießen",
+          "Zwei schwere Einkaufstüten tragen","Regenschirm bei Sturm retten",
+          "In eine saure Zitrone beißen","Heimlich eine Nachricht tippen"
         ]);
 
-        add("😈 Mutprobe", [
-          "Sprich deinen nächsten Satz wie ein Nachrichtensprecher!",
-          "Mach deinem Nachbarn ein übertriebenes Kompliment!",
+        add("😈 Mutprobe & Blödsinn", [
+          "Sag deinen Namen wie ein Nachrichtensprecher!",
           "Mach 3 Sekunden Luft-Gitarre!",
+          "Trinke einen Schluck mit einem Toast!",
+          "Mach deinem Nachbarn ein übertriebenes Kompliment!",
+          "Sprich deinen nächsten Satz im Flüsterton!",
+          "Mach 2 Sekunden ein böses Bösewicht-Lachen!",
+          "Stelle eine kurze Werbung für dein Handy vor!",
           "Imitiere kurz einen Staubsauger!",
-          "Lache 2 Sekunden wie ein Bösewicht!"
+          "Winke einmal wie ein König!",
+          "Mach eine super lustige Grimasse!",
+          "Erfinde sofort ein neues Fantasie-Wort!",
+          "Zähle von 10 rückwärts so schnell du kannst!"
         ]);
-
-        // Dynamische Erweiterung für sehr großen Fragen-Pool
-        var topics = ["Urlaub","Kaffee","Pizza","Musik","Wochenende","Party","Kino","Eis","Frühstück","Sommer","Winter","Handy","Auto","Sport","Kochen","Schlafen","Familie","Freunde","Geburtstag","Serien"];
-        topics.forEach(function (t) {
-          list.push({ cat: "😄 Lustig & Alltäglich", text: "Top oder Flop: " + t + "?" });
-          list.push({ cat: "🔥 Heikle Wahrheit", text: "Schon mal geschummelt bei: " + t + "?" });
-        });
-        for (var a = 6; a <= 18; a++) {
-          for (var b = 4; b <= 12; b++) {
-            list.push({ cat: "🧠 Quiz", text: "Schnell gerechnet: " + a + " + " + b + " = ?", answer: String(a + b) });
-          }
-        }
 
         return list;
       }
 
-      const DECKS = {
+      var DECKS = {
         kids: buildKidsTasks(),
         adult: buildAdultTasks()
       };
 
+      function boostEveryCategoryPlus300(adultList) {
+        var seen = {};
+        adultList.forEach(function (c) { seen[c.cat + "||" + c.text] = true; });
+        function addUnique(cat, text, answer) {
+          var key = cat + "||" + text;
+          if (!seen[key]) {
+            seen[key] = true;
+            var obj = { cat: cat, text: text };
+            if (answer) obj.answer = answer;
+            adultList.push(obj);
+          }
+        }
+        function ensureMinPlus300(cat, generatorList) {
+          var before = adultList.filter(function (c) { return c.cat === cat; }).length;
+          var target = before + 300;
+          var count = before;
+          for (var i = 0; i < generatorList.length && count < target; i++) {
+            var g = generatorList[i];
+            var text = typeof g === "string" ? g : g.q;
+            var key = cat + "||" + text;
+            if (!seen[key]) {
+              addUnique(cat, text, typeof g === "string" ? null : g.a);
+              count++;
+            }
+          }
+        }
+
+        var alltgThemen = ["Frühstück","Mittagessen","Abendessen","Kaffee","Tee","Pizza","Burger","Pasta","Sushi","Schokolade","Eis","Kuchen","Chips","Popcorn","Obst","Gemüse","Salat","Suppe","Käse","Brot","Urlaub","Strand","Berge","Camping","Hotel","Flugzeug","Zug","Auto","Fahrrad","Städtetrip","Kino","Netflix","YouTube","Spotify","Podcast","Hörbuch","Buch","Zeitung","Brettspiel","Kartenspiel","Handy","Laptop","Kopfhörer","Fernseher","Wecker","Kühlschrank","Waschmaschine","Staubsauger","Spiegel","Sofa","Sommer","Winter","Frühling","Herbst","Regen","Schnee","Sonne","Wind","Gewitter","Hitze","Montag","Freitag","Samstag","Sonntag","Feierabend","Geburtstag","Silvester","Weihnachten","Ostern","Wochenende"];
+        var alltgFragen = ["Was ist dein Favorit bei: {T}?","Was nervt dich am meisten bei: {T}?","Ein Wort, das zu „{T}“ passt?","Kurz ehrlich: Top oder Flop — {T}?","Was darf bei „{T}“ nie fehlen?"];
+        var funnyPool = [];
+        alltgFragen.forEach(function (tpl) { alltgThemen.forEach(function (th) { funnyPool.push(tpl.replace("{T}", th)); }); });
+        ensureMinPlus300("😄 Lustig & Alltäglich", funnyPool);
+
+        var truthThemen = ["der Arbeit","der Schule","dem Urlaub","einem Date","der Familie","Freunden","Nachbarn","dem Einkauf","dem Sport","einer Feier","Silvester","Weihnachten","einem Geburtstag","dem Kochen","dem Putzen","einem Spiel","einem Film","einer Serie","dem Handy","dem Auto"];
+        var truthTpl = ["Schon mal geschummelt bei {T}?","Schon mal verschlafen vor {T}?","Schon mal eine Ausrede erfunden für {T}?","Schon mal heimlich gelacht bei {T}?","Schon mal was vergessen bei {T}?","Schon mal geflunkert bei {T}?","Schon mal geärgert über {T}?","Was war peinlich bei {T}?","Ehrlich: Liebst oder hasst du {T}?","Hast du eine lustige Story von {T}?","Schon mal zu spät gekommen zu {T}?","Schon mal spontan abgesagt bei {T}?","Schon mal heimlich genascht bei {T}?","Schon mal die Geduld verloren bei {T}?","Was war dein bester Moment bei {T}?"];
+        var truthPool = [];
+        truthTpl.forEach(function (tpl) { truthThemen.forEach(function (th) { truthPool.push(tpl.replace("{T}", th)); }); });
+        ensureMinPlus300("🔥 Heikle Wahrheit", truthPool);
+
+        var nhieVerbs = ["vergessen","verloren","kaputt gemacht","verwechselt","fallengelassen","versteckt","gesucht","verpasst","zu spät bemerkt","doppelt gekauft","verschenkt","liegen gelassen","ausgeliehen","nicht zurückgegeben","verbrannt"];
+        var nhieNouns = ["einen Schlüssel","mein Handy","eine Brille","einen Schirm","einen Namen","ein Passwort","einen Termin","einen Geburtstag","einen Einkaufszettel","ein Kabel","eine Socke","meine Karte","den Code","einen Weg","eine Nachricht","ein Foto","eine Quittung","einen Gutschein","ein Buch","einen Stift"];
+        var nhiePool = [];
+        nhieVerbs.forEach(function (v) { nhieNouns.forEach(function (n) { nhiePool.push("Ich hab noch nie " + n + " " + v + "."); }); });
+        ensureMinPlus300("🍻 Ich hab noch nie…", nhiePool);
+
+        var eoA = ["Pizza","Kaffee","Sommer","Hund","Berge","Buch","Kino","Süß","Auto","Bier","Sekt","Tee","Pasta","Frühstück","Dusche","Morgen","Stadt","Karte","Regen","Sport"];
+        var eoB = ["Burger","Kakao","Winter","Katze","Strand","Film","Theater","Salzig","Zug","Wein","Cocktail","Limo","Sushi","Abendessen","Badewanne","Abend","Land","Bar","Schnee","Sofa"];
+        var eoPool = [];
+        eoA.forEach(function (a) { eoB.forEach(function (b) { if (a !== b) eoPool.push(a + " oder " + b + "?"); }); });
+        ensureMinPlus300("⚖️ Entweder / Oder", eoPool);
+
+        var whoList = ["kommt zuerst zu spät","verliert den Schlüssel","lacht am lautesten","schläft zuerst ein","kocht am besten","hat die besten Ausreden","vergisst schnell Namen","macht die meisten Fotos","gewinnt im Lotto","verläuft sich mit Navi","kennt die meisten Songs","schaut die meisten Serien","hat die ordentlichste Wohnung","ist Morgenmuffel","gibt gern Trinkgeld","tanzt als Erstes","isst das letzte Stück","hat immer Hunger","ist immer pünktlich","kann gut singen","liest die meisten Bücher","trinkt am meisten Kaffee","hat immer ein Ladekabel","vergisst zurückzuschreiben","hat gute Laune","macht den besten Kaffee","ist ein echter Sparfuchs","reist am liebsten","macht gern Sport","hat viele Pflanzen","hat Angst vor Spinnen","sammelt irgendwas","schaut Horrorfilme","liebt Brettspiele","erzählt gern Witze"];
+        var whoPre = ["Wer in der Runde","Wer hier","Wer von uns","Wer heute","Wer meistens","Wer garantiert","Wer am ehesten","Wer auf keinen Fall","Wer am liebsten"];
+        var whoPool = [];
+        whoPre.forEach(function (p) { whoList.forEach(function (w) { whoPool.push(p + " " + w + "?"); }); });
+        ensureMinPlus300("👉 Wer aus der Runde…?", whoPool);
+
+        var loveWords = ["Humor","Ehrlichkeit","Spontaneität","Kochen","Reisen","Musik","Treue","Geduld","Mut","Lächeln","Komplimente","Zeit zu zweit","Nachrichten","Überraschungen","Umarmungen","Küssen","Tanzen","Spaziergänge","Abendessen","Kino"];
+        var loveTpl = ["Wie wichtig ist dir {W}?","Pluspunkt beim Date: {W}?","Dealbreaker ohne {W}?","Erster Eindruck — zählt {W}?","Was bedeutet für dich {W}?","Romantisch oder egal: {W}?","Wann zeigt jemand {W}?","Bist du gut in {W}?","Was magst du an {W}?","Braucht jede Beziehung {W}?","Zeigt man Liebe durch {W}?","Ist {W} heute noch wichtig?","Fällt dir bei {W} jemand ein?","Was ist dein Tipp für {W}?","Lieber viel oder wenig {W}?"];
+        var lovePool = [];
+        loveTpl.forEach(function (tpl) { loveWords.forEach(function (w) { lovePool.push(tpl.replace("{W}", w)); }); });
+        ensureMinPlus300("❤️ Liebe, Flirt & Ex", lovePool);
+
+        var partyWords = ["Sekt","Bier","Wein","Cocktail","Longdrink","Shot","Limo","Wasser","Musik","DJ","Tanzfläche","Konfetti","Feuerwerk","Chips","Salzstangen","Pizza","Döner","Kater","Taxi","Playlist"];
+        var partyTpl = ["Darf bei der Party fehlen: {W}?","Ja oder Nein: {W}?","Dein Favorit bei {W}?","Bestes Erlebnis mit {W}?","Ohne {W} geht nix?","Was fällt dir ein zu {W}?","Wichtig auf Partys: {W}?","Zuviel von {W} schon erlebt?","Was gehört zu {W}?","Nenne eine Sorte/Art: {W}!","Dein Tipp für {W}?","Gut für die Stimmung: {W}?","Eher früh oder spät: {W}?","Muss das sein: {W}?","Kurz bewerten (1–10): {W}!"];
+        var partyPool = [];
+        partyTpl.forEach(function (tpl) { partyWords.forEach(function (w) { partyPool.push(tpl.replace("{W}", w)); }); });
+        ensureMinPlus300("🎉 Party, Alkohol & Absturz", partyPool);
+
+        var quizPool = [];
+        for (var a = 6; a <= 25; a++) {
+          for (var b = 4; b <= 18; b++) {
+            quizPool.push({ q: "Schnell gerechnet: " + a + " + " + b + " = ?", a: String(a + b) });
+          }
+        }
+        ensureMinPlus300("🧠 Erwachsenen-Quiz", quizPool);
+
+        var beichteV = ["heimlich genascht","nicht aufgeräumt","zu viel bestellt","zu spät bezahlt","nicht angerufen","aus Faulheit abgesagt","vergessen zu gießen","falsch geparkt","etwas verschoben","zu lang geschlafen","zu lang gezockt","zu lang gescrollt","heimlich geshoppt","etwas verbummelt","nicht geputzt"];
+        var beichteT = ["heute","gestern","diese Woche","letztes Wochenende","im Urlaub","im Büro","zu Hause","bei Freunden","im Sommer","im Winter","an Silvester","auf einer Feier","morgens","abends","nachts","spontan","mit Absicht","aus Versehen","noch nie","schon oft"];
+        var beichtePool = [];
+        beichteV.forEach(function (v) { beichteT.forEach(function (t) { beichtePool.push("Gestehe: " + t + " " + v + "?"); }); });
+        ensureMinPlus300("💬 Beichte & Geständnis", beichtePool);
+
+        var mimeVerbs = ["essen","trinken","suchen","kaufen","werfen","fangen","tragen","putzen","öffnen","schließen","singen","malen","tanzen","kochen","schlafen"];
+        var mimeObjs = ["Apfel","Banane","Suppe","Eis","Kaffee","Ball","Koffer","Regenschirm","Buch","Handy","Gitarre","Fahrrad","Hund","Katze","Geschenk","Zitrone","Pizza","Hut","Schuh","Tür"];
+        var mimePool = [];
+        mimeVerbs.forEach(function (v) { mimeObjs.forEach(function (o) { mimePool.push(o + " " + v); }); });
+        ensureMinPlus300("🎭 Pantomime", mimePool);
+
+        var mutAct = ["klatschen","zwinkern","winken","summen","lachen","flüstern","nicken","schnipsen","klopfen","lächeln","grinsen","pfeifen","zählen","reimen","strahlen"];
+        var mutStyle = ["wie ein Roboter","wie ein König","wie ein Pirat","wie im Film","ganz leise","ganz langsam","blitzschnell","super dramatisch","wie ein Profi","mit großer Geste","zweimal kurz","dreimal hintereinander","im Takt","ohne zu lachen","rückwärts","wie ein Nachrichtensprecher","wie ein Geheimagent","mit tiefer Stimme","fröhlich","cool"];
+        var mutPool = [];
+        mutAct.forEach(function (a) { mutStyle.forEach(function (s) { mutPool.push("Kurz " + a + " — " + s + "!"); }); });
+        ensureMinPlus300("😈 Mutprobe & Blödsinn", mutPool);
+      }
+      boostEveryCategoryPlus300(DECKS.adult);
+
       function getCategories(mode) {
+        var safeMode = mode === "adult" ? "adult" : "kids";
         var counts = {};
-        DECKS[mode].forEach(function (t) { counts[t.cat] = (counts[t.cat] || 0) + 1; });
+        DECKS[safeMode].forEach(function (t) { counts[t.cat] = (counts[t.cat] || 0) + 1; });
         return Object.keys(counts).map(function (cat) { return { name: cat, count: counts[cat] }; });
       }
 
-      /* ================= STATE ================= */
+      /* ================= SANITIZED STATE (NEVER CRASHES ON OLD STORAGE) ================= */
+      var DEFAULT_PLAYERS = [
+        { name: "Alex", avatar: "🦊", isChild: false, age: 18 },
+        { name: "Mara", avatar: "🐼", isChild: false, age: 18 },
+        { name: "Tim", avatar: "🦁", isChild: true,  age: 10 },
+        { name: "Lisa", avatar: "🦄", isChild: true,  age: 7 },
+        { name: "Max", avatar: "🐸", isChild: true,  age: 14 },
+        { name: "Jule", avatar: "🐯", isChild: false, age: 18 }
+      ];
+
+      function sanitizePlayers(raw) {
+        var out = [];
+        for (var i = 0; i < 6; i++) {
+          var def = DEFAULT_PLAYERS[i];
+          var item = (Array.isArray(raw) && raw[i] && typeof raw[i] === "object") ? raw[i] : def;
+          var isKid = (typeof item.isChild === "boolean") ? item.isChild : (typeof item.age === "number" && item.age < 18);
+          var ageNum = parseInt(item.age, 10);
+          if (isNaN(ageNum)) ageNum = isKid ? def.age : 18;
+          out.push({
+            name: (typeof item.name === "string" && item.name.trim()) ? item.name.trim().slice(0, 14) : def.name,
+            avatar: (typeof item.avatar === "string" && item.avatar) ? item.avatar : def.avatar,
+            isChild: isKid,
+            age: isKid ? Math.max(4, Math.min(17, ageNum)) : 18
+          });
+        }
+        return out;
+      }
+
+      var rawMode = safeGet("pb_v2_mode", "kids");
+      var rawDev = safeGet("pb_v2_device", "tablet");
+      var rawCount = parseInt(safeGet("pb_v2_pcount", 4), 10);
+      var rawLives = parseInt(safeGet("pb_v2_lives", 3), 10);
+
       var state = {
-        mode: safeGet("pb_mode", "kids"),
-        device: safeGet("pb_device", "tablet"),
-        pCount: safeGet("pb_pcount", 4),
-        lives: safeGet("pb_lives", 3),
-        players: safeGet("pb_players", [
-          { name: "Alex", avatar: "🦊", isChild: false, age: 18 },
-          { name: "Mara", avatar: "🐼", isChild: false, age: 18 },
-          { name: "Tim", avatar: "🦁", isChild: true,  age: 10 },
-          { name: "Lisa", avatar: "🦄", isChild: true,  age: 7 },
-          { name: "Max", avatar: "🐸", isChild: true,  age: 14 },
-          { name: "Jule", avatar: "🐯", isChild: false, age: 18 }
-        ]),
+        mode: (rawMode === "adult" || rawMode === "kids") ? rawMode : "kids",
+        device: (rawDev === "phone" || rawDev === "tablet") ? rawDev : "tablet",
+        pCount: (!isNaN(rawCount) && rawCount >= 2 && rawCount <= 6) ? rawCount : 4,
+        lives: (!isNaN(rawLives) && rawLives >= 2 && rawLives <= 4) ? rawLives : 3,
+        players: sanitizePlayers(safeGet("pb_v2_players", DEFAULT_PLAYERS)),
         activeCats: {
-          kids: safeGet("pb_cats_kids", null),
-          adult: safeGet("pb_cats_adult", null)
+          kids: safeGet("pb_v2_cats_kids", null),
+          adult: safeGet("pb_v2_cats_adult", null)
         },
         roundPlayers: [],
         currentIdx: 0,
@@ -1624,7 +1842,6 @@
         bombPaused: false,
         mimeRevealedTop: false,
         mimeRevealedBottom: false,
-        mimeHasBeenOpened: false,
         bag: [],
         bombTimer: null,
         tickTimer: null,
@@ -1632,18 +1849,432 @@
         inRound: false,
         editingAvatarIdx: 0
       };
-// ... existing code ... -->
+
+      function ensureActiveCats(mode) {
+        var m = mode === "adult" ? "adult" : "kids";
+        var all = getCategories(m).map(function (c) { return c.name; });
+        if (!Array.isArray(state.activeCats[m]) || state.activeCats[m].length === 0) {
+          state.activeCats[m] = all.slice();
+        } else {
+          state.activeCats[m] = state.activeCats[m].filter(function (c) { return all.indexOf(c) !== -1; });
+          if (state.activeCats[m].length === 0) state.activeCats[m] = all.slice();
+        }
+      }
+      ensureActiveCats("kids");
+      ensureActiveCats("adult");
+
+      function getFilteredDeck(mode) {
+        var m = mode === "adult" ? "adult" : "kids";
+        ensureActiveCats(m);
+        var set = state.activeCats[m];
+        var res = DECKS[m].filter(function (t) { return set.indexOf(t.cat) !== -1; });
+        return res.length > 0 ? res : DECKS[m];
+      }
+
+      /* ================= UI SYNC ================= */
+      function showScreen(id) {
+        var screens = document.querySelectorAll(".screen");
+        for (var i = 0; i < screens.length; i++) {
+          screens[i].classList.remove("active");
+        }
+        var target = document.getElementById(id);
+        if (target) target.classList.add("active");
+
+        var topBar = document.getElementById("global-top-bar");
+        var backBtn = document.getElementById("btn-back-intro");
+        if (topBar) {
+          if (id === "screen-game") {
+            topBar.style.display = "none";
+          } else {
+            topBar.style.display = "flex";
+            if (backBtn) backBtn.style.display = id === "screen-setup" ? "inline-flex" : "none";
+          }
+        }
+      }
+
+      function applyDeviceAndMode() {
+        state.mode = state.mode === "adult" ? "adult" : "kids";
+        state.device = state.device === "phone" ? "phone" : "tablet";
+
+        document.body.classList.toggle("device-phone", state.device === "phone");
+        document.body.classList.toggle("device-tablet", state.device !== "phone");
+
+        var modeBtns = document.querySelectorAll('[data-action="set-mode"]');
+        for (var i = 0; i < modeBtns.length; i++) {
+          modeBtns[i].classList.toggle("active", modeBtns[i].getAttribute("data-mode") === state.mode);
+        }
+        var devBtns = document.querySelectorAll('[data-action="set-device"]');
+        for (var j = 0; j < devBtns.length; j++) {
+          devBtns[j].classList.toggle("active", devBtns[j].getAttribute("data-device") === state.device);
+        }
+
+        var totalAll = DECKS.kids.length + DECKS.adult.length;
+        var activeDeck = getFilteredDeck(state.mode);
+        var introCount = document.getElementById("intro-count-pill");
+        if (introCount) introCount.textContent = "📚 " + totalAll + " Aufgaben";
+        var setupCount = document.getElementById("setup-active-count");
+        if (setupCount) setupCount.textContent = "Aktiv: " + activeDeck.length + " Fragen";
+
+        var modeLbl = document.getElementById("hub-mode-label");
+        if (modeLbl) modeLbl.textContent = state.mode === "adult" ? "🥂 Erwachsene 18+" : "👨‍👩‍👧‍👦 Familie";
+        var countLbl = document.getElementById("hub-count-label");
+        if (countLbl) countLbl.textContent = activeDeck.length + " aktive Fragen";
+
+        renderCatChips("setup-cat-grid");
+        renderCatChips("menu-cat-grid");
+      }
+
+      function renderCatChips(containerId) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        ensureActiveCats(state.mode);
+        var cats = getCategories(state.mode);
+        var active = state.activeCats[state.mode];
+        el.innerHTML = "";
+        cats.forEach(function (c) {
+          var isOn = active.indexOf(c.name) !== -1;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-btn small " + (isOn ? "cat-on" : "cat-off");
+          btn.setAttribute("data-action", "toggle-cat");
+          btn.setAttribute("data-cat", c.name);
+          btn.textContent = c.name + " (" + c.count + ")";
+          el.appendChild(btn);
+        });
+      }
+
+      function hasActiveKids() {
+        for (var i = 0; i < state.pCount; i++) {
+          var p = state.players[i];
+          if (!p) continue;
+          if (p.isChild) return true;
+        }
+        return false;
+      }
+
+      function renderSetupPlayers() {
+        var grid = document.getElementById("setup-players-grid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        for (var i = 0; i < state.pCount; i++) {
+          (function (idx) {
+            var p = state.players[idx] || DEFAULT_PLAYERS[idx];
+            var row = document.createElement("div");
+            row.className = "player-edit";
+
+            var avBtn = document.createElement("button");
+            avBtn.type = "button";
+            avBtn.className = "av-pick-btn";
+            avBtn.textContent = p.avatar;
+            avBtn.setAttribute("data-action", "open-avatar");
+            avBtn.setAttribute("data-pidx", String(idx));
+
+            var inp = document.createElement("input");
+            inp.type = "text";
+            inp.className = "name-input";
+            inp.maxLength = 14;
+            inp.value = p.name;
+            inp.placeholder = "Spieler " + (idx + 1);
+            inp.addEventListener("input", function () {
+              state.players[idx].name = inp.value.trim() || ("Spieler " + (idx + 1));
+              safeSet("pb_v2_players", state.players);
+            });
+
+            var isKid = !!p.isChild;
+            var roleBtn = document.createElement("button");
+            roleBtn.type = "button";
+            roleBtn.className = "role-btn " + (isKid ? "is-kid" : "is-adult");
+            roleBtn.textContent = isKid ? "🧒 Kind" : "🧑 Erw.";
+            roleBtn.setAttribute("data-action", "toggle-role");
+            roleBtn.setAttribute("data-pidx", String(idx));
+
+            row.appendChild(avBtn);
+            row.appendChild(inp);
+            row.appendChild(roleBtn);
+
+            if (isKid) {
+              var ageInp = document.createElement("input");
+              ageInp.type = "number";
+              ageInp.className = "age-input";
+              ageInp.min = 4;
+              ageInp.max = 17;
+              var safeAge = (typeof p.age === "number" && p.age >= 4 && p.age <= 17) ? p.age : 10;
+              ageInp.value = safeAge;
+              ageInp.addEventListener("input", function () {
+                var val = parseInt(ageInp.value, 10);
+                if (!isNaN(val)) {
+                  state.players[idx].age = Math.max(4, Math.min(17, val));
+                  safeSet("pb_v2_players", state.players);
+                }
+              });
+              row.appendChild(ageInp);
+            }
+            grid.appendChild(row);
+          })(i);
+        }
+
+        var countBtns = document.querySelectorAll('[data-action="set-pcount"]');
+        for (var c = 0; c < countBtns.length; c++) {
+          countBtns[c].classList.toggle("active", Number(countBtns[c].getAttribute("data-count")) === state.pCount);
+        }
+        var lifeBtns = document.querySelectorAll('[data-action="set-lives"]');
+        for (var l = 0; l < lifeBtns.length; l++) {
+          lifeBtns[l].classList.toggle("active", Number(lifeBtns[l].getAttribute("data-lives")) === state.lives);
+        }
+      }
+
+      /* ================= GAMEPLAY ================= */
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      function refillBag() {
+        state.bag = shuffle(getFilteredDeck(state.mode));
+      }
+
+      var FAMILY_SAFE_ADULT_CATS = ["😄 Lustig & Alltäglich", "🧠 Erwachsenen-Quiz", "⚖️ Entweder / Oder", "🎭 Pantomime"];
+      function isFamilySafeAdultCard(card) {
+        if (!card || FAMILY_SAFE_ADULT_CATS.indexOf(card.cat) === -1) return false;
+        var low = (card.text || "").toLowerCase();
+        var blocked = ["alkohol","kater","absturz","cocktail","bier","schnaps","sekt","flirt","ex","date","anmach","sex","bett","kuss"];
+        for (var i = 0; i < blocked.length; i++) {
+          if (low.indexOf(blocked[i]) !== -1) return false;
+        }
+        return true;
+      }
+
+      function pickCardForActivePlayer() {
+        var active = state.roundPlayers[state.currentIdx];
+        if (!active || state.mode === "adult") {
+          if (state.bag.length === 0) refillBag();
+          return state.bag.pop();
+        }
+        ensureActiveCats("kids");
+        var activeKidsCats = state.activeCats.kids;
+        if (active.isChild) {
+          var age = (typeof active.age === "number") ? active.age : 10;
+          var pool = getFilteredDeck("kids");
+          if (age <= 8) {
+            var easy = pool.filter(function (c) { return c.cat.indexOf("Lustig") !== -1 || c.cat.indexOf("Nenne 2") !== -1 || c.cat.indexOf("Pantomime") !== -1; });
+            if (easy.length > 0) pool = easy;
+          }
+          return pool[Math.floor(Math.random() * pool.length)];
+        } else {
+          var famAdults = DECKS.adult.filter(function (c) {
+            if (!isFamilySafeAdultCard(c)) return false;
+            if (c.cat.indexOf("Pantomime") !== -1) {
+              return activeKidsCats.some(function (k) { return k.indexOf("Pantomime") !== -1; });
+            }
+            return true;
+          });
+          if (famAdults.length === 0) famAdults = DECKS.adult.filter(isFamilySafeAdultCard);
+          if (famAdults.length === 0) famAdults = getFilteredDeck("kids");
+          return famAdults[Math.floor(Math.random() * famAdults.length)];
+        }
+      }
+
+      function isCurrentPantomime() {
+        return !!(state.currentCard && state.currentCard.cat && state.currentCard.cat.indexOf("Pantomime") !== -1);
+      }
+
       function drawCard() {
-        if (state.bag.length === 0) refillBag();
-        state.currentCard = state.bag.pop();
+        state.currentCard = pickCardForActivePlayer();
         state.revealQuiz = false;
         state.mimeRevealedTop = false;
         state.mimeRevealedBottom = false;
-        state.mimeHasBeenOpened = false;
-
         if (isCurrentPantomime()) {
-          // +15s Bonuszeit & sofort automatisch pausieren
-// ... existing code ... -->
+          var curRem = (state.bombRemainingMs || 30000) + 15000;
+          stopBombTimers();
+          state.bombRemainingMs = curRem;
+          state.bombPaused = true;
+          playTone(420, 0.09, "triangle", 0.12, 320);
+        } else {
+          state.bombPaused = false;
+        }
+        renderGameUI();
+      }
+
+      function stopBombTimers() {
+        if (state.bombTimer) { clearTimeout(state.bombTimer); state.bombTimer = null; }
+        if (state.tickTimer) { clearInterval(state.tickTimer); state.tickTimer = null; }
+      }
+
+      function startBombFuse(msOverride) {
+        stopBombTimers();
+        var total = msOverride || (30000 + Math.floor(Math.random() * 90000));
+        state.bombRemainingMs = total;
+        var core = document.getElementById("bomb-core");
+        if (core) {
+          core.classList.remove("fast");
+          core.classList.remove("paused");
+        }
+        var startTs = Date.now();
+        state.tickTimer = setInterval(function () {
+          var rem = total - (Date.now() - startTs);
+          state.bombRemainingMs = Math.max(0, rem);
+          var isFast = rem < 8000;
+          if (core) core.classList.toggle("fast", isFast);
+          playTick(isFast);
+        }, 620);
+
+        state.bombTimer = setTimeout(function () {
+          explodeBomb();
+        }, total);
+      }
+
+      function startGame() {
+        unlockAudio();
+        stopBombTimers();
+        if (hasActiveKids() && state.mode !== "kids") {
+          state.mode = "kids";
+          safeSet("pb_v2_mode", "kids");
+        }
+        applyDeviceAndMode();
+        var menuEl = document.getElementById("menu-modal");
+        if (menuEl) menuEl.classList.remove("show");
+        state.roundPlayers = [];
+        for (var i = 0; i < state.pCount; i++) {
+          var pObj = state.players[i] || DEFAULT_PLAYERS[i];
+          var isKid = !!pObj.isChild;
+          var rawAge = parseInt(pObj.age, 10);
+          state.roundPlayers.push({
+            name: pObj.name,
+            avatar: pObj.avatar,
+            isChild: isKid,
+            age: isKid ? (isNaN(rawAge) ? 10 : Math.max(4, Math.min(17, rawAge))) : 18,
+            lives: state.lives
+          });
+        }
+        state.currentIdx = Math.floor(Math.random() * state.roundPlayers.length);
+        state.dir = 1;
+        state.inRound = true;
+        refillBag();
+        showScreen("screen-game");
+        startBombFuse();
+        drawCard();
+        renderGameUI();
+      }
+
+      function nextAliveIndex(fromIdx, step) {
+        var n = state.roundPlayers.length;
+        for (var k = 1; k <= n; k++) {
+          var idx = (fromIdx + step * k + n * 10) % n;
+          if (state.roundPlayers[idx] && state.roundPlayers[idx].lives > 0) return idx;
+        }
+        return fromIdx;
+      }
+
+      function passBomb() {
+        if (!state.inRound) return;
+        var wasPaused = !!state.bombPaused;
+        playPass();
+        state.currentIdx = nextAliveIndex(state.currentIdx, state.dir);
+        drawCard();
+        if (wasPaused && !isCurrentPantomime()) {
+          startBombFuse(Math.max(5000, state.bombRemainingMs || 30000));
+        }
+      }
+
+      function extraTick() {
+        if (!state.inRound) return;
+        playTone(360, 0.14, "sawtooth", 0.14, 520);
+        var newRem = Math.max(5000, state.bombRemainingMs - 1500);
+        if (!state.bombPaused) startBombFuse(newRem);
+        else state.bombRemainingMs = newRem;
+        state.currentIdx = nextAliveIndex(state.currentIdx, state.dir);
+        drawCard();
+      }
+
+      function spawnBurst(cx, cy, count, glyphs) {
+        var set = glyphs || ["💥","🔥","✨","🎆","⭐","🎉","🟡","🔴"];
+        for (var i = 0; i < count; i++) {
+          var el = document.createElement("span");
+          el.className = "fx-particle";
+          el.textContent = set[i % set.length];
+          var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          var dist = 80 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.5;
+          el.style.left = cx + "px";
+          el.style.top = cy + "px";
+          el.style.setProperty("--tx", (Math.cos(angle) * dist).toFixed(1) + "px");
+          el.style.setProperty("--ty", (Math.sin(angle) * dist).toFixed(1) + "px");
+          el.style.setProperty("--rot", (Math.random() * 540 - 270).toFixed(0) + "deg");
+          el.style.setProperty("--dur", (0.75 + Math.random() * 0.55).toFixed(2) + "s");
+          document.body.appendChild(el);
+          setTimeout(function (node) { if (node && node.parentNode) node.parentNode.removeChild(node); }, 1400, el);
+        }
+      }
+
+      function explodeBomb() {
+        stopBombTimers();
+        state.inRound = false;
+        playBoom();
+
+        var loser = state.roundPlayers[state.currentIdx];
+        if (loser) loser.lives = Math.max(0, loser.lives - 1);
+
+        var gameEl = document.getElementById("screen-game");
+        if (gameEl) {
+          gameEl.classList.remove("shake");
+          void gameEl.offsetWidth;
+          gameEl.classList.add("shake");
+        }
+
+        var ov = document.getElementById("boom-overlay");
+        var lbl = document.getElementById("boom-label");
+        if (lbl) lbl.textContent = "💥 BUMM! " + (loser ? loser.avatar + " " + loser.name : "") + " verliert 1 Leben!";
+        if (ov) {
+          ov.classList.remove("show");
+          void ov.offsetWidth;
+          ov.classList.add("show");
+        }
+
+        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 42);
+        renderGameUI();
+
+        setTimeout(function () {
+          if (ov) ov.classList.remove("show");
+          var alive = state.roundPlayers.filter(function (p) { return p.lives > 0; });
+          if (alive.length <= 1) {
+            showWinner(alive[0] || loser);
+          } else {
+            state.currentIdx = nextAliveIndex(state.currentIdx, state.dir);
+            state.inRound = true;
+            drawCard();
+            if (!isCurrentPantomime()) startBombFuse();
+          }
+        }, 1650);
+      }
+
+      function showWinner(winner) {
+        playWin();
+        var avEl = document.getElementById("winner-avatar-text");
+        var nmEl = document.getElementById("winner-name-text");
+        if (avEl) avEl.textContent = winner ? winner.avatar : "🏆";
+        if (nmEl) nmEl.textContent = winner ? winner.name : "Sieger";
+        showScreen("screen-win");
+        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 36, ["🏆","🎉","✨","⭐","🎊","🥂"]);
+      }
+
+      function renderRoster(elId) {
+        var el = document.getElementById(elId);
+        if (!el) return;
+        el.innerHTML = "";
+        state.roundPlayers.forEach(function (p, i) {
+          var chip = document.createElement("div");
+          chip.className = "p-chip" + (i === state.currentIdx ? " active" : "") + (p.lives <= 0 ? " out" : "");
+          var hearts = "";
+          for (var h = 0; h < p.lives; h++) hearts += "❤️";
+          var badgeHtml = p.isChild ? ('<span class="age-badge">' + p.age + ' J.</span>') : '';
+          chip.innerHTML = '<span class="p-av">' + p.avatar + '</span><span>' + p.name + '</span>' + badgeHtml + '<span class="p-hearts">' + hearts + '</span>';
+          el.appendChild(chip);
+        });
+      }
+
       function renderQuizArea(elId, side) {
         var el = document.getElementById(elId);
         if (!el) return;
@@ -1658,7 +2289,7 @@
           if (isRevealed) {
             oneBtn.textContent = "🙈 Verdecken & ▶️ Play";
           } else {
-            oneBtn.textContent = state.mimeHasBeenOpened ? "👁️ Nochmal ansehen" : "👁️ Karte umdrehen";
+            oneBtn.textContent = state.bombPaused ? "👁️ Karte umdrehen" : "👁️ Nochmal ansehen";
           }
           el.appendChild(oneBtn);
           return;
@@ -1684,18 +2315,18 @@
         renderRoster("roster-bottom");
 
         var active = state.roundPlayers[state.currentIdx];
-        var card = state.currentCard || { text: "Bereit?" };
+        var card = state.currentCard || { cat: "Party", text: "Bereit?" };
 
         ["top", "bottom"].forEach(function (side) {
-          var pn = document.getElementById("player-name-" + side);
-          var x = document.getElementById("text-" + side);
-          var isRevealed = side === "top" ? state.mimeRevealedTop : state.mimeRevealedBottom;
-          if (pn && active) pn.textContent = active.name;
-          if (x) {
+          var nameEl = document.getElementById("name-" + side);
+          var textEl = document.getElementById("text-" + side);
+          if (nameEl && active) nameEl.textContent = active.avatar + " " + active.name;
+          if (textEl) {
+            var isRevealed = side === "top" ? state.mimeRevealedTop : state.mimeRevealedBottom;
             if (isCurrentPantomime() && !isRevealed) {
-              x.textContent = "🎭 Geheime Pantomime!";
+              textEl.textContent = "🎭 Geheime Pantomime! Alle anderen wegschauen…";
             } else {
-              x.textContent = card.text;
+              textEl.textContent = card.text;
             }
           }
           renderQuizArea("quiz-" + side, side);
@@ -1704,29 +2335,275 @@
         var coreEl = document.getElementById("bomb-core");
         if (coreEl) coreEl.classList.toggle("paused", !!state.bombPaused);
       }
-// ... existing code ... -->
-        } else if (act === "toggle-mime") {
-          var side = btn.getAttribute("data-side") === "top" ? "top" : "bottom";
-          if (side === "top") {
-            state.mimeRevealedTop = !state.mimeRevealedTop;
-          } else {
-            state.mimeRevealedBottom = !state.mimeRevealedBottom;
-          }
-          var anyRevealed = state.mimeRevealedTop || state.mimeRevealedBottom;
-          if (anyRevealed) {
-            state.mimeHasBeenOpened = true;
-            if (!state.bombPaused && state.inRound) {
-              stopBombTimers();
-              state.bombPaused = true;
+
+      /* ================= AVATAR MODAL ================= */
+      function openAvatarModal(idx) {
+        state.editingAvatarIdx = idx;
+        var grid = document.getElementById("avatar-grid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        AVATARS.forEach(function (av) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "av-option" + (state.players[idx].avatar === av ? " selected" : "");
+          b.textContent = av;
+          b.setAttribute("data-action", "pick-avatar");
+          b.setAttribute("data-av", av);
+          grid.appendChild(b);
+        });
+        var modal = document.getElementById("avatar-modal");
+        if (modal) modal.classList.add("show");
+      }
+
+      /* ================= CENTRAL EVENT DELEGATION ================= */
+      document.addEventListener("click", function (e) {
+        try {
+          var target = e.target;
+          var btn = target && target.closest ? target.closest("[data-action]") : null;
+          if (!btn) return;
+          var act = btn.getAttribute("data-action");
+
+          if (act === "toggle-sound") {
+            soundOn = !soundOn;
+            var sBtns = document.querySelectorAll(".btn-sound-toggle");
+            for (var i = 0; i < sBtns.length; i++) {
+              var b = sBtns[i];
+              b.textContent = b.classList.contains("hub-btn") ? (soundOn ? "🔊" : "🔇") : (soundOn ? "🔊 Ton" : "🔇 Stumm");
             }
-            playTone(620, 0.08, "triangle", 0.12);
-          } else if (state.inRound) {
-            state.bombPaused = false;
-            var rem = Math.max(10000, (state.bombRemainingMs || 30000) + 10000);
-            startBombFuse(rem);
-            showToast("🎭 10 Sek. Vorführzeit!");
-            playTone(540, 0.1, "triangle", 0.14, 780);
+            if (soundOn) playTone(580, 0.08, "triangle", 0.12);
+          } else if (act === "toggle-fs") {
+            try {
+              if (!document.fullscreenElement) {
+                var req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+                if (req) req.call(document.documentElement);
+              } else {
+                var ex = document.exitFullscreen || document.webkitExitFullscreen;
+                if (ex) ex.call(document);
+              }
+            } catch (err) {}
+          } else if (act === "set-mode") {
+            var newMode = btn.getAttribute("data-mode") === "adult" ? "adult" : "kids";
+            if (newMode === "adult" && hasActiveKids()) {
+              for (var p = 0; p < state.players.length; p++) {
+                state.players[p].isChild = false;
+                state.players[p].age = 18;
+              }
+              safeSet("pb_v2_players", state.players);
+              showToast("🥂 Erwachsene (18+) aktiv!", 1800);
+            }
+            state.mode = newMode;
+            safeSet("pb_v2_mode", state.mode);
+            ensureActiveCats(state.mode);
+            applyDeviceAndMode();
+            renderSetupPlayers();
+            if (state.inRound) {
+              if (state.mode === "adult") {
+                state.roundPlayers.forEach(function (rp) { rp.isChild = false; rp.age = 18; });
+              }
+              refillBag();
+              drawCard();
+            }
+          } else if (act === "set-device") {
+            state.device = btn.getAttribute("data-device") === "phone" ? "phone" : "tablet";
+            safeSet("pb_v2_device", state.device);
+            applyDeviceAndMode();
+          } else if (act === "toggle-role") {
+            var pIdx = Number(btn.getAttribute("data-pidx")) || 0;
+            var pl = state.players[pIdx];
+            if (pl) {
+              pl.isChild = !pl.isChild;
+              pl.age = pl.isChild ? ((typeof pl.age === "number" && pl.age >= 4 && pl.age <= 17) ? pl.age : 10) : 18;
+              safeSet("pb_v2_players", state.players);
+              if (hasActiveKids() && state.mode !== "kids") {
+                state.mode = "kids";
+                safeSet("pb_v2_mode", "kids");
+                ensureActiveCats("kids");
+                showToast("👨‍👩‍👧‍👦 Familien-Modus aktiv (Kind dabei)", 2000);
+              }
+              applyDeviceAndMode();
+              renderSetupPlayers();
+            }
+          } else if (act === "goto-intro") {
+            stopBombTimers();
+            state.inRound = false;
+            var m1 = document.getElementById("menu-modal");
+            if (m1) m1.classList.remove("show");
+            showScreen("screen-intro");
+          } else if (act === "goto-setup" || act === "open-setup") {
+            stopBombTimers();
+            state.inRound = false;
+            var m2 = document.getElementById("menu-modal");
+            if (m2) m2.classList.remove("show");
+            renderSetupPlayers();
+            applyDeviceAndMode();
+            showScreen("screen-setup");
+          } else if (act === "set-pcount") {
+            state.pCount = Math.max(2, Math.min(6, Number(btn.getAttribute("data-count")) || 4));
+            safeSet("pb_v2_pcount", state.pCount);
+            if (hasActiveKids() && state.mode !== "kids") {
+              state.mode = "kids";
+              safeSet("pb_v2_mode", "kids");
+            }
+            applyDeviceAndMode();
+            renderSetupPlayers();
+          } else if (act === "set-lives") {
+            state.lives = Math.max(2, Math.min(4, Number(btn.getAttribute("data-lives")) || 3));
+            safeSet("pb_v2_lives", state.lives);
+            renderSetupPlayers();
+          } else if (act === "toggle-cat") {
+            var cat = btn.getAttribute("data-cat");
+            var list = state.activeCats[state.mode];
+            var idx = list.indexOf(cat);
+            if (idx !== -1) {
+              if (list.length > 1) list.splice(idx, 1);
+            } else {
+              list.push(cat);
+            }
+            safeSet("pb_v2_cats_" + state.mode, list);
+            applyDeviceAndMode();
+            if (state.inRound) refillBag();
+          } else if (act === "cats-all") {
+            state.activeCats[state.mode] = getCategories(state.mode).map(function (c) { return c.name; });
+            safeSet("pb_v2_cats_" + state.mode, state.activeCats[state.mode]);
+            applyDeviceAndMode();
+            if (state.inRound) refillBag();
+          } else if (act === "cats-funny") {
+            var allCats = getCategories(state.mode).map(function (c) { return c.name; });
+            var funny = allCats.filter(function (n) {
+              return n.indexOf("Lustig") !== -1 || n.indexOf("Stadt") !== -1 || n.indexOf("Nenne 2") !== -1 || n.indexOf("Pantomime") !== -1;
+            });
+            state.activeCats[state.mode] = funny.length > 0 ? funny : [allCats[0]];
+            safeSet("pb_v2_cats_" + state.mode, state.activeCats[state.mode]);
+            applyDeviceAndMode();
+            if (state.inRound) refillBag();
+          } else if (act === "open-avatar") {
+            openAvatarModal(Number(btn.getAttribute("data-pidx")) || 0);
+          } else if (act === "pick-avatar") {
+            state.players[state.editingAvatarIdx].avatar = btn.getAttribute("data-av");
+            safeSet("pb_v2_players", state.players);
+            var am1 = document.getElementById("avatar-modal");
+            if (am1) am1.classList.remove("show");
+            renderSetupPlayers();
+          } else if (act === "close-avatar-modal") {
+            var am2 = document.getElementById("avatar-modal");
+            if (am2) am2.classList.remove("show");
+          } else if (act === "start-game") {
+            startGame();
+          } else if (act === "pass-bomb") {
+            passBomb();
+          } else if (act === "extra-tick") {
+            extraTick();
+          } else if (act === "swap-card") {
+            if (state.inRound) {
+              playTone(640, 0.08, "triangle", 0.13, 860);
+              drawCard();
+            }
+          } else if (act === "reveal-quiz") {
+            state.revealQuiz = true;
+            renderGameUI();
+          } else if (act === "toggle-mime") {
+            var side = btn.getAttribute("data-side") || "bottom";
+            if (side === "top") {
+              state.mimeRevealedTop = !state.mimeRevealedTop;
+            } else {
+              state.mimeRevealedBottom = !state.mimeRevealedBottom;
+            }
+            var anyOpen = state.mimeRevealedTop || state.mimeRevealedBottom;
+            if (anyOpen) {
+              if (!state.bombPaused && state.inRound) {
+                stopBombTimers();
+                state.bombPaused = true;
+              }
+              playTone(620, 0.08, "triangle", 0.12);
+            } else if (state.inRound) {
+              state.bombPaused = false;
+              var rem = Math.max(10000, (state.bombRemainingMs || 15000) + 10000);
+              startBombFuse(rem);
+              showToast("🎭 10 Sek. Vorführzeit!", 2000);
+              playTone(540, 0.1, "triangle", 0.14, 780);
+            }
+            renderGameUI();
+          } else if (act === "open-menu") {
+            applyDeviceAndMode();
+            var m3 = document.getElementById("menu-modal");
+            if (m3) m3.classList.add("show");
+          } else if (act === "close-menu") {
+            var m4 = document.getElementById("menu-modal");
+            if (m4) m4.classList.remove("show");
           }
-          renderGameUI();
-        } else if (act === "open-menu") {
-// ... existing code ... -->
+        } catch (err) {
+          showToast("Hinweis: Bitte Seite kurz neu laden.", 2500);
+        }
+      });
+
+      /* ================= FIREWORKS CANVAS ================= */
+      function initFireworks() {
+        try {
+          var canvas = document.getElementById("fw-canvas");
+          if (!canvas || !canvas.getContext) return;
+          var ctx = canvas.getContext("2d");
+          var sparks = [];
+          function resize() {
+            canvas.width = window.innerWidth || 800;
+            canvas.height = window.innerHeight || 600;
+          }
+          resize();
+          window.addEventListener("resize", resize);
+
+          var colors = ["#facc15","#fb923c","#ec4899","#38bdf8","#34d399","#c084fc"];
+          setInterval(function () {
+            var cx = Math.random() * canvas.width;
+            var cy = Math.random() * canvas.height * 0.55;
+            var col = colors[Math.floor(Math.random() * colors.length)];
+            for (var i = 0; i < 16; i++) {
+              var a = (Math.PI * 2 * i) / 16;
+              var sp = 1.2 + Math.random() * 2.4;
+              sparks.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, col: col });
+            }
+          }, 1600);
+
+          function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (var i = sparks.length - 1; i >= 0; i--) {
+              var s = sparks[i];
+              s.x += s.vx;
+              s.y += s.vy;
+              s.vy += 0.03;
+              s.life -= 0.018;
+              if (s.life <= 0) {
+                sparks.splice(i, 1);
+              } else {
+                ctx.globalAlpha = s.life;
+                ctx.fillStyle = s.col;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, 2.6, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(loop);
+          }
+          loop();
+        } catch (e) {}
+      }
+
+      /* ================= SAFE INIT ================= */
+      function initAll() {
+        try {
+          applyDeviceAndMode();
+          renderSetupPlayers();
+          initFireworks();
+        } catch (err) {
+          showToast("Startfehler behoben – bitte neu laden.", 3000);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAll);
+      } else {
+        initAll();
+      }
+    })();
+  </script>
+</body>
+</html>
